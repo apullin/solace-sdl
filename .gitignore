@@ -1,0 +1,30 @@
+# CMake build directories
+build_sdl/
+build_debug/
+build_release/
+cmake-build-*/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Compiled objects
+*.o
+*.obj
+*.a
+*.lib
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Original Windows executable (keep tracked but note it)
+# solace.exe
