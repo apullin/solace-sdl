@@ -55,6 +55,7 @@ int main(int argc, char* argv[]) {
     // Initialize and run the emulator core
     printf("Initializing Solace 3.2 SOL-20 emulator...\n");
     Sys_Init();
+    Settings_Load();         // apply saved settings before first reset
     Sys_Reset(0);            // cold boot (clears all memory)
     Sys_LoadDefaultROM();    // load ROM AFTER reset (reset wipes memory)
 

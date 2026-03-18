@@ -80,3 +80,7 @@ struct FileBrowser {
 
 void FileBrowser_Open(FileBrowser* fb, const char* title, const char* startDir, const char* filter);
 void FileBrowser_Render(FileBrowser* fb);
+
+// Settings persistence (solace.ini)
+void Settings_Load();   // Called once at startup, after Sys_Init but before Sys_Reset
+void Settings_Save();   // Called when user clicks Options > Save Options
