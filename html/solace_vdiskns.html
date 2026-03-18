@@ -1,0 +1,397 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Jim Battle">
+   <meta name="GENERATOR" content="Mozilla/4.73 [en] (Win95; U) [Netscape]">
+   <title>Solace -- Sol Anachronistic Computer Emulation</title>
+</head>
+<body text="#000000" bgcolor="#F1F1F1" link="#0000FF" vlink="#FF0000" alink="#000088">
+
+<center>
+<hr WIDTH="90%"><font size=+3>Solace Virtual Northstar Disk System</font>
+<br>
+<hr WIDTH="90%"></center>
+
+<blockquote>
+<blockquote>
+<li>
+<a href="#Introduction">Introduction</a></li>
+
+<li>
+<a href="#Toolbar">Toolbar Status</a></li>
+
+<li>
+<a href="#Factory">Disk Factory</a></li>
+
+<blockquote>
+<li>
+<a href="#Create">Create Mode</a></li>
+
+<li>
+<a href="#Inspect">Inspect Mode</a></li>
+
+<li>
+<a href="#Label">Label Editing</a></li>
+</blockquote>
+
+<li>
+<a href="#Options">Options</a></li>
+
+<li>
+<a href="#Format">SVN File Format</a></li>
+
+<li>
+<a href="#Limitations">Limitations</a></li>
+</blockquote>
+</blockquote>
+
+<center>
+<hr WIDTH="90%"></center>
+
+<blockquote>
+<ul>
+<h2>
+<a NAME="Introduction"></a>Introduction</h2>
+New to release 3.0 of Solace is the emulation of a Northstar disk subsystem.&nbsp;
+The disk controller is emulated at a low level, meaning that just about
+anything that works on a real Northstar disk controller should work&nbsp;&nbsp;
+The emulation is based on the schematics for the Northstar document "Micro-Disk
+System MDS-A-D Double Density" (1978) and on the schematics for the compatible
+controller from Micro Complex.
+<p>This particular controller supports hard-sectored disks, with 10 sectors
+per track, 512 bytes per sector (double density) and 256 bytes per sector
+(single density).&nbsp; Each disk has 35 tracks, is double sided, and can
+hold about 350 KB of data.
+<p>The Northstar disk controller is actually dual density: either single
+or double on a sector-by-sector basis.&nbsp; While the Solace emulation
+for this feature is supported, the single density mode of operation is
+largely untested due to a lack of any software that exercises that mode.
+<p>Below is a screenshot showing Solace booting up CP/M and the user typing
+a couple commands:
+<center>
+<p><img SRC="solace_cpm.gif" NOSAVE height=520 width=590></center>
+
+<p>To find out the details of exactly how to boot CP/M, please visit the
+<a href="solace_cpm.html">CP/M help page</a>.</ul>
+
+<blockquote>
+<hr WIDTH="90%">
+<h2>
+<a NAME="Toolbar"></a>Toolbar Status</h2>
+Underneath the menu bar is the Solace toolbar.&nbsp; The toolbar contains
+a number of icons that provide convenient shortcuts for performing common
+activities and for displaying certain status.
+<center>
+<p><img SRC="vdisk_toolbar.gif" height=50 width=206></center>
+
+<p>In the isolated part of the toolbar shown above, there are six toolbar
+icons.&nbsp; The first two icons are used to open and close control panels
+for the two virtual cassette tape drives.&nbsp; The right two are used
+for opening up windows to change Solace properties and for opening the
+8080 debugger.
+<p>The middle two buttons, as shown here, represent two disk drives.&nbsp;
+Looking carefully, you'll note that left one of the two has a little red
+LED indicator, just like a real disk drive, indicating that the disk is
+selected and the motor is running.&nbsp; The right of the two is not only
+not selected, there isn't even a disk in the drive.&nbsp; You can tell
+which disk drives contain a disk by noting that drives containing disks
+have the little door closed (the square black box in the middle of the
+icon crosses the horizontal black line), while empty disk drives have the
+door open (the square black box in the middle of the icon is above the
+horizontal gray line).
+<p>Although this screen capture shows two disk drives, Solace can be configured
+to support zero to four disk drives.
+<p>The toolbar icons for the disk drives don't just supply status; they
+can also be used to insert a disk into a drive, eject a disk from a drive,
+or to find out information about the disk in a drive.
+<p>By clicking the mouse on an empty drive, a dialog box will appear to
+allow you to select a virtual disk to insert into the drive.&nbsp; By convention,
+these disks have the suffix "SVN" for "Solace Virtual Northstar", but any
+extension can be used.&nbsp; A virtual disk can be in only one drive at
+a time.&nbsp; If you attempt to load the same virtual disk into more than
+one drive, Solace will refuse the request.
+<p>If a disk is already in a drive, clicking on the drive will eject the
+disk.
+<p>The toolbar also supports "tooltips", which are little help messages
+that appear when the mouse "hovers" over one of the toolbar icons for a
+second or so.&nbsp; Different messages are displayed depending if the disk
+is empty or full.&nbsp; If the drive contains a disk, the filename of the
+virtual disk is displayed.&nbsp; Below are two captures showing the two
+cases; unfortunately, the arrow representing where the mouse is located
+isn't captured:
+<br>&nbsp;
+<center><table>
+<tr>
+<td>
+<center><img SRC="vdisk_toolbar2.gif" height=94 width=198>
+<br>Tooltip for a full disk</center>
+</td>
+
+<td WIDTH="20%"></td>
+
+<td><img SRC="vdisk_toolbar3.gif" height=89 width=203>
+<center>Tooltip for an empty disk</center>
+</td>
+</tr>
+</table></center>
+
+<p>Finally, right clicking on a drive icon that contains a disk will bring
+up the "Disk Factory" dialog, in inspect mode.&nbsp; More on that next.
+<br>
+<hr WIDTH="90%">
+<h2>
+<a NAME="Factory"></a>Disk Factory</h2>
+The "Disk Factory" is a fun name for a simple utility that has two uses.&nbsp;
+In the "create mode," the interface is used to create new virtual disks.&nbsp;
+A virtual disk is simply a file on your real hard disk that has a special
+format that is compatible with the Solace emulator.&nbsp; The other mode
+is the "inspect mode," where an existing disk's attributes can be inspected.
+<p>You can move between creating new disks and inspecting old disks via
+the File menu.
+<h3>
+<a NAME="Create"></a>Create Mode</h3>
+There are two ways to get into the create mode in the disk factory interface.&nbsp;
+One way is to select the menu item "File/Disk Factory..." item from the
+Solace main menu.&nbsp; The second way is when the disk factory interface
+is already visible, select the menu item "File/New" on the disk factory
+menu bar.
+<p>Below is what the disk factory interface looks like in the disk creation
+mode:
+<center>
+<p><img SRC="diskfactory1.gif" height=334 width=419></center>
+
+<p>In disk creation mode, there are a few radio buttons that can be used
+to select what type of virtual disk is to be created.&nbsp; Although the
+disk factory interface has a button for the Helios format, it is not currently
+supported and is permanently grayed out.
+<p>Note the combobox at the bottom for "Boot Tracks".&nbsp; By default,
+this is "None".&nbsp; If desired, an operating system image can be installed
+on the first track or first few tracks (depending on the OS) when a new
+disk is created.&nbsp; In the picture above, CP/M 2.2 has been selected.&nbsp;
+However, this can be selected only if the options are set to double sided,
+double density (each configuration requires a different CP/M BIOS and Solace
+has an image of just one configuration).&nbsp; This feature is just a convenience
+and isn't the final word in building a bootable disk image.&nbsp; Only
+the boot tracks are installed and none of the utilities for tht OS are
+included.&nbsp; A more general and robust solution is to use the utilities
+of that OS to configure the system as you really want it.
+<p>After selecting the disk options you want, you can select the "Label"
+tab and edit the disk label (described below).&nbsp; Finally to actually
+make the virtual disk, the menu "File/Save As..." must be used to give
+the disk drive a file name.&nbsp; The interface then changes to the "inspect
+mode."
+<h3>
+<a NAME="Inspect"></a>Inspect Mode</h3>
+Inspect mode is a lot like the "create" mode, except that rather than allowing
+the user to choose the disk format, the information is simply displayed
+and can't be changed, except for two things: the write protect status,
+and the disk label.&nbsp; After changing either attribute, the change is
+made permanent by selecting the menu "File/Save..." item.
+<p>There are three ways to get to the disk factory inspect mode.&nbsp;
+The first way was just mentioned: by saving a newly created disk.&nbsp;
+The second way is via the disk factory menu bar, by selecting "File/Inspect..."&nbsp;
+The third way is by right clicking on the toolbar icon for a disk drive
+that contains a disk; in this case the disk being inspected is the one
+in the virtual disk drive.
+<p>Below is the capture of the disk factory interface viewing information
+about a virtual disk.&nbsp; Of all the fields displayed, the only one that
+can be edited is the write protect property.
+<center>
+<p><img SRC="diskfactory2.gif" height=334 width=419></center>
+
+<h3>
+<a NAME="Label"></a>Label Editing</h3>
+The second attribute that can be changed on an existing disk is the disk
+label.&nbsp; By selecting on the appropriate tab, the following interface
+is displayed.&nbsp; By default the label can't be edited.&nbsp; Note that
+the "Allow label edit" isn't selected.
+<center>
+<p><img SRC="diskfactory3.gif" height=334 width=419></center>
+
+<p>If you wish to edit the label, check the "Allow label edit" box and
+the grayed out label becomes black on white and the label can be edited.&nbsp;
+Up to 3 KB of label text can be created.
+<center>
+<p><img SRC="diskfactory4.gif" height=334 width=419></center>
+
+<p>In either create mode or inspect mode, if a property of a new or existing
+virtual disk is changed and the file isn't saved before a new disk is chosen
+for creation or inspection, the following dialog pops up, asking for confirmation
+of what to do.&nbsp; All it is is a reminder that edits were made that
+haven't yet been saved.
+<center>
+<p><img SRC="diskfactory5.gif" height=179 width=285></center>
+
+<p><br>
+<h3>
+<a NAME="Dump"></a>Disk Dump</h3>
+When in inspect mode and with all changes saved, the File/Dump menu option
+will dump the disk in an ASCII format.&nbsp; There is no good use for it
+except for diagnosing problems.
+<p>
+<hr WIDTH="90%">
+<h2>
+<a NAME="Options"></a>SVN Options</h2>
+Solace has an interface to a set of property pages to control various options
+of the Solace emulation.&nbsp; It is accessible via the Solace main menu
+"Options" menu item, or by clicking on the options button on the toolbar.&nbsp;
+In this section we are concerned only with the page describing options
+for Northstar (N*) disk emulation.&nbsp; No matter which Category is selected
+in the Options control panel, move the choice to "N* Disk Ctlr" and the
+following dialog will appear:
+<center>
+<p><img SRC="options_vdiskns.gif" height=236 width=374></center>
+
+<p>If the "Northstar Disk Controller Present" isn't selected, all the other
+items on the dialog will be grayed out, and the toolbar on the main Solace
+window will not show any disk drive icons.&nbsp; By selecting this item,
+it installs a virtual disk controller into the Solace computer.
+<p>The address where the Northstar disk controller resides is chosen by
+the "Base Address" combo box.&nbsp; The standard location is 0xE800 and
+it is also the default location.&nbsp; Unless you really know what you
+are doing, it is advised that this value not be changed.&nbsp; The virtual
+disk images that are created by the Disk Factory and that are available
+from the Sol Archives web site all have boot tracks that have code that
+assumes that the disk controller exists at 0xE800.
+<p>There are four radio buttons groups under the heading "Number of disk
+drives."&nbsp; This selects how many disk drives are hanging off the disk
+controller.&nbsp; By choosing a different number, more or fewer disk drive
+icons will appear on the main Solace window's toolbar.&nbsp; A word of
+caution, though: if the number of disks is revised downward and one of
+the disks drives that is going away contains a virtual disk, that disk
+will be ejected; make sure you don't do this at a critical time where data
+that needs to be written to the disk hasn't been written yet.
+<p>The final item on this control panel is the "Enable Driver Checking"
+checkbox.&nbsp; By default it isn't selected.&nbsp; If you want to write
+or debug a disk driver, select this checkbox.&nbsp; If it is checked, it
+will cause Solace to check for various violations of the disk controller's
+software interface.&nbsp; For example, if the disk head is stepped too
+quickly, or the head is stepped out too far, or if the disk step direction
+and the step pulse are given at the same time.&nbsp; In any of these, and
+other, cases, if the "Enable Driver Checking" is selected, a warning box
+appears like the one below:
+<center>
+<p><img SRC="vdisk_debug.gif" height=179 width=285></center>
+
+<p>The exact text that is displayed depends on what error was detected.&nbsp;
+The user then has three choices:
+<ul>
+<li>
+"Ignore now" -- this choice simply causes the emulation to go on its merry
+way and if the error happens again, the message box will pop up again</li>
+
+<li>
+"Ignore always" -- if this is chosen, this exact error won't be mentioned
+again even if it happens again.&nbsp; However this is relative only to
+this run of Solace -- it isn't preserved across more than one run.</li>
+
+<li>
+"Debug it" -- this selection causes the debugger interface to be activated
+at the current 8080 PC, which is typically the instruction after the violating
+instruction.</li>
+</ul>
+
+<hr WIDTH="90%">
+<h2>
+<a NAME="Format"></a>.SVN File Format</h2>
+If you need exact details on the file format chosen by Solace for representing
+the Solace Virtual Northstar disks, please look at the source code for
+Solace or contact the author of the program.&nbsp; What follows is a very
+brief and imprecise description of the file format.
+<p>The virtual disk image consists of two parts: the first part is a fixed-size
+header; the second part is a sequence of fixed-size blocks, with each block
+holding information about one sector.&nbsp; The number of sectors in the
+virtual disk depends on the disk format information contained in the header
+block.
+<p>The header block contains:
+<ul>
+<li>
+a string identifying the file format</li>
+
+<li>
+the number of sides per disk</li>
+
+<li>
+the number of tracks per side</li>
+
+<li>
+the number of sectors per track</li>
+
+<li>
+the disk density</li>
+
+<li>
+write protect status</li>
+
+<li>
+the disk label text</li>
+
+<li>
+trailing 0x00 bytes to pad out the header block to 4 KB</li>
+</ul>
+Although the disk controller is dual density (each sector may be recorded
+in either single or double density), the purpose of the disk density entry
+in the header is that disks are certified as either single or double density.&nbsp;
+A double density virtual disk reserves 512+ bytes per sector even though
+a given sector may contain only 256+ bytes.&nbsp; A single density virtual
+disk reserves only 256+ bytes per sector, and thus is smaller than the
+image of a double density disk.
+<p>After the initial 4 KB header block is a series of sector images.&nbsp;
+The image consists of one byte indicating what density that sector was
+written in, two bytes indicating how many bytes are actually written on
+that sector, then a variable number of data bytes representing the raw
+bytes written to the disk.&nbsp; The number of bytes allowed per sector
+is actually (256+56) in single density mode and (512+112) in double density
+mode.&nbsp; These bytes are actually on the real Northstar disk and are
+used for holding a preamble before the data, a sync byte or two, the data
+bytes, and a trailing checksum.&nbsp; How those numbers came to be is that
+there are 6250 bytes/track, unformatted, double density.
+<p>
+<hr WIDTH="90%">
+<h2>
+<a NAME="Limitations"></a>Virtual Northstar Disk System Limitations</h2>
+Although an attempt has been made to be faithful to the real hardware implementation
+of the Northstar disk controller, the emulation isn't every going to be
+100% perfect.&nbsp; This is due to both ignorance and laziness.&nbsp; Known
+issues:
+<ul>
+<li>
+in the real controller, when the CPU tries to transfer a data byte to or
+from the disk, the controller will stall the CPU until the disk controller
+is ready to make the transfer.&nbsp; Currently Solace just does the transfer
+immediately, thus transfers actually happen somewhat faster than they do
+in the real world.&nbsp; The main reason it hasn't been fixed yet is it
+requires a rewrite of the task scheduler used by Solace to make frequently
+timed events (like disk byte transfers) more efficient.&nbsp; This may
+be changed in a future release of Solace.</li>
+
+<li>
+the debugging mode doesn't detect all possible violations of controller
+programming etiquette.&nbsp; if the host software doesn't keep up with
+the data transfer rate of the disk drive (125 Kbps in single density; 250
+Kbps in double density), Solace doesn't complain and ignores the oversight.&nbsp;
+This check may be implemented in the future.</li>
+
+<li>
+the disk controller had a jumper to allow generating interrupts from the
+disk controller to the CPU, but this isn't supported in Solace</li>
+
+<li>
+the disk factory option to install boot tracks only deals with one specific
+case (double sided, double density, CP/M 2.2 with a specific so-so BIOS).&nbsp;
+Perhaps a more complete interface would allow installing Northstar DOS
+or other CP/M versions.&nbsp; However, there isn't any plan to do so.&nbsp;
+It is probably best to use the supplied CP/M just to get going and to use
+CP/M itself to create virtual disks containing the desired disk image.</li>
+</ul>
+
+<hr SIZE=3 WIDTH="80%">
+<p>Back to <a href="solace.html">Solace</a> main page.
+<p>Last update: October 23, 2001
+<br>&nbsp;
+<br>&nbsp;</blockquote>
+</blockquote>
+
+</body>
+</html>

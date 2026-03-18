@@ -1,0 +1,248 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Jim Battle">
+   <meta name="GENERATOR" content="Mozilla/4.79 [en] (Win95; U) [Netscape]">
+   <title>Solace -- Sol Anachronistic Computer Emulation</title>
+</head>
+<body text="#000000" bgcolor="#F1F1F1" link="#0000FF" vlink="#FF0000" alink="#000088">
+
+<center>
+<hr WIDTH="90%"><font size=+3>CP/M 2.2 on Solace</font>
+<hr WIDTH="90%"></center>
+
+<blockquote>
+<blockquote>
+<li>
+<a href="#Introduction">Introduction</a></li>
+
+<li>
+<a href="#Booting">Booting CP/M</a></li>
+
+<li>
+<a href="#Commands">A few CP/M commands</a></li>
+
+<li>
+<a href="#Transfer">Getting PC Files On and Off a Virtual Disk</a></li>
+
+<li>
+<a href="#SOLOS_versions">Importance of the SOLOS ROM Image</a></li>
+</blockquote>
+</blockquote>
+
+<center>
+<hr WIDTH="90%"></center>
+
+<blockquote>
+<ul>
+<h2>
+<a NAME="Introduction"></a>Introduction</h2>
+Solace 3.0 introduces an emulation of a Northstar floppy disk controller
+system.&nbsp; This option was quite popular among users of the Sol computer.&nbsp;
+It was far less expensive than using the Processor Technology Helios disk
+system, plus there was also at least two other operating systems (and software)
+that ran on the Northstar disk system: CP/M and Northstar DOS.
+<p>There are many web sites full of software and information about CP/M.&nbsp;
+The purpose of this help page is to describe the particulars of exactly
+which version of CP/M is supplied with Solace, and to explain some of the
+difficulties you may encounter.
+<p>One persistent problem is that most CP/M software presumed a terminal
+width of 80 characters.&nbsp; The Sol has only 64 characters per row, so
+many CP/M programs produce output that wraps.&nbsp; Further, a lot of software
+assumed the terminal had 24 rows of text.&nbsp; The Sol had only 16 rows,
+and combined with text that wrapped, sometimes only 1/3 of the lines of
+a page display are actually displayed on the Sol.&nbsp; The story isn't
+entirely bleak, as some titles did allow configuring the software for different
+terminal dimensions, and others figured out patches to make to popular
+software to make it behave better with the Sol's screen dimensions.
+<p>
+<hr WIDTH="90%">
+<h2>
+<a NAME="Booting"></a>Booting CP/M</h2>
+Below is a screen shot showing Solace booting up CP/M and the user typing
+a couple commands:
+<center>
+<p><img SRC="solace_cpm.gif" NOSAVE height=520 width=590></center>
+
+<p>To boot CP/M (or any bootable disk) using Solace,
+<br>&nbsp;
+<table COLS=2 WIDTH="61%" >
+<tr>
+<td WIDTH="10%"></td>
+
+<td>
+<ul>
+<li>
+<a href="solace_options.html#NSDisk">Make sure the Northstar disk controller
+is installed</a>.</li>
+</ul>
+</td>
+</tr>
+
+<tr>
+<td></td>
+
+<td>
+<ul>
+<li>
+Although the base address for the controller is intially set to 0xE800,
+it can be configured for any of 0xE000, 0xE400, 0xE800, and 0xEC00.&nbsp;
+The boot PROM and the supplied CP/M disks all autoconfigure for each of
+these addresses so CP/M can run no matter which setting you chose.</li>
+</ul>
+</td>
+</tr>
+
+<tr>
+<td></td>
+
+<td>
+<ul>
+<li>
+"Insert" a bootable disk in the first disk drive.&nbsp; Do this by clicking
+on the first floppy disk icon on the toolbar; a file browser interface
+will pop open and selecting a file "inserts" a disk.</li>
+</ul>
+</td>
+</tr>
+
+<tr>
+<td></td>
+
+<td>
+<ul>
+<li>
+Type "EX E800" to boot (or whatever base address you picked earlier)</li>
+</ul>
+</td>
+</tr>
+</table>
+
+<p>You should have a CP/M prompt like above after a few seconds.&nbsp;
+Note, however, that even if a disk contains CP/M programs, it might not
+be bootable.&nbsp; Bootable disks have the O/S installed on the first couple
+tracks of the disk.</ul>
+
+<blockquote>
+<hr WIDTH="90%">
+<h2>
+<a NAME="Commands"></a>A Few CP/M Commands</h2>
+
+<p><br>This section is intended to be a very brief refresher for those
+who haven't used CP/M for ages, or a cheat sheet for those who have never
+used CP/M and just want to try a few commands.
+<p>CP/M's core functionality includes a few built-in commands:
+<br>&nbsp;
+<table BORDER WIDTH="80%" >
+<tr>
+<td>DIR&nbsp; [filespec]</td>
+
+<td>Display the files that match the filespec, along with some basic file
+attributes&nbsp;</td>
+</tr>
+
+<tr>
+<td>TYPE filename</td>
+
+<td>List the contents of the specified file to the screen</td>
+</tr>
+
+<tr>
+<td>ERA filespec</td>
+
+<td>Remove the files that match the filespec</td>
+</tr>
+
+<tr>
+<td>REN newfilename=oldfilename</td>
+
+<td>Change the name of the oldfilename to the newfilename</td>
+</tr>
+
+<tr>
+<td>SAVE &lt;# pages> filename</td>
+
+<td>Dump &lt;n> 256 byte pages starting at memory $0100 to the named file</td>
+</tr>
+
+<tr>
+<td>USER n</td>
+
+<td>CP/M 2 allows up to 16 user areas (0 to 15; default of 0).&nbsp; Typing
+this changes the group of files that all other commands operate on.</td>
+</tr>
+</table>
+
+<p>"filename" is &lt;0-8 characters>.&lt;0-3characters>, while "filespec"
+is a wildcard filename that can match more than one file.&nbsp; filespec
+wildcards are "?" to match one character, and "*" to match 0 or more characters
+from that position on.&nbsp; If you've ever used MS-DOS, this is the same
+convention that MS DOS uses, as MS DOS was derived from CP/M.
+<p>When using the disk factory to create new disks, if the "Boot Tracks"
+option is set to install CP/M, only this core functionality will be available.&nbsp;
+It requires external means to install other programs and utilities on the
+new disk.&nbsp; There isn't a lot one can do with this minimal functionality.
+<p>Do a web search to find out more about CP/M.
+<p>
+<hr WIDTH="90%">
+<h2>
+<a NAME="Transfer"></a>Getting PC Files On and Off a Virtual Disk</h2>
+From within CP/M, you can use any CP/M program to create, move, copy, and
+edit files to your liking.&nbsp; At some point, though, you will need to
+copy a file from the host PC onto a virtual CP/M disk, and you may need
+to copy a file from a virtual CP/M disk onto the host PC.
+<p>There are a number of ways to do this within Solace, but they tend to
+be obscure and somewhat time consuming.&nbsp; However, there is a better
+way.&nbsp; The "cpm_util.svn" virtual CP/M disk supplied with Solace contains
+a number of standard CP/M utility programs, plus two special utilities:
+import.com and export.com.
+<p><tt>import.com</tt> solves the problem of copying a file from the host
+PC filesystem onto a virutual CP/M disk.&nbsp; <tt>export.com</tt> copies
+files from the emulated CP/M disk to the host PC filesystem.&nbsp; How
+they do this is a bit of emulator magic.
+<p>Please read the <a href="import_export.txt">help file for the import/export
+utilties</a> for more detailed information.
+<p>
+<hr WIDTH="90%">
+<h2>
+<a NAME="SOLOS_versions"></a>Importance of the SOLOS ROM Image</h2>
+The stock SOLOS ROM was created before anybody tried running CP/M on it.&nbsp;
+One behavior of the terminal driver contained in SOLOS is to make a carriage
+return not only set the current cursor position to the first column of
+the line, but to first clear the line from the current cursor position
+to the end of line.&nbsp; This seems harmless enough, but the problem is
+this: when the user types a command, the carriage return is the last thing
+the user types.&nbsp; This manually entered carriage return causes SOLOS
+to clear the line from the cursor position to the end of line, then set
+the cursor to the first column.&nbsp; CP/M then issues a CR/LF pair, causing
+SOLOS to clear the cursor position to the end of line (wiping out the entire
+line that just contained the command entered), then the LF causes the cursor
+to go to the next line.
+<p>Thus the net effect is that each command entered on the CP/M command
+line causes that command line to get blanked out when using a stock SOLOS.
+<p>The Solace archive web site has four different SOLOS images.&nbsp; "solos1.asm"
+can be forgotten about since it is a one-off ROM with no real value other
+than it is the image in my own machine.&nbsp; "solos2.asm" is the standard
+SOLOS program that suffers from the above bug.&nbsp; "solos3.asm" appeared
+in a CPMUG archive (015) and fixes the bug, but stupidly, one of the routines
+is a different length and many entry points into the ROM get shifted around.&nbsp;
+Well behaved programs that call SOLOS only through the officially sanctioned
+entry points would be just find, but many programs call into ad-hoc places
+in the SOLOS ROM.
+<p>As a result, I've modified solos3.asm to create solos4.asm.&nbsp; This
+has the erase-to-end-of-line modification, but pads the fix in such a way
+to maintain maximal compatibility with the official solos2.asm.
+<p>It is recommended that solos_cpm.rom (assembled from solos4.asm, distributed
+with Solace in the ROMs subdirectory) be the personality ROM image you
+use if you are running CP/M on Solace.
+<p>
+<hr SIZE=3 WIDTH="80%">
+<p>Back to <a href="solace.html">Solace</a> main page.
+<p>Last update: November 26, 2001
+<br>&nbsp;
+<br>&nbsp;</blockquote>
+</blockquote>
+
+</body>
+</html>

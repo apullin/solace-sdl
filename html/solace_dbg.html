@@ -1,0 +1,404 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Jim Battle">
+   <meta name="GENERATOR" content="Mozilla/4.79 [en] (Win98; U) [Netscape]">
+   <title>Solace Debugger</title>
+</head>
+<body text="#000000" bgcolor="#F1F1F1" link="#0000FF" vlink="#FF0000" alink="#000088">
+
+<center>
+<hr WIDTH="90%"><font size=+3>Solace Debugger</font>
+<br>
+<hr WIDTH="90%"></center>
+
+<blockquote>
+<ul>While Solace is running, if the user hits &lt;F5> (function key 5),
+the following debugger window will pop up.&nbsp; In the diagram below,
+each of the subwindows of the debugger is labeled, and will be described
+in more detail in subsequent sections.&nbsp; The five subwindows are
+<br>&nbsp;
+<ul>
+<li>
+<a href="#regwin">register subwindow</a></li>
+
+<li>
+<a href="#stackwin">stack subwindow</a></li>
+
+<li>
+<a href="#dasmwin">disassembler subwindow</a></li>
+
+<li>
+<a href="#logwin">log subwindow</a></li>
+
+<li>
+<a href="#cmdwin">command subwindow</a></li>
+</ul>
+
+<p><br>At the end there is a <a href="#breaknotes">brief note on breakpoints</a>.
+<p>The scrollbars that appear in three of the subwindows behave like normal
+Win32 scrollbars, except as noted.&nbsp; The thumb of a scrollbar can be
+dragged to reposition the window contents; clicking on the up/down arrows
+of a scrollbar scrolls the window by one line; clicking above or below
+the scrollbar thumb causes the window contents to scroll up or down by
+a screenful.&nbsp; If a given subwindow has input focus, achieved&nbsp;
+performing some mouse command (such as clicking) in the window, the keyboard
+interface to the scrollbar also works.&nbsp; That is, the up/down arrows
+scroll the window by one line; the page up/page down keys scroll the subwindow
+by one page.
+<p>Note that although the entire window can be resized, the only window
+divider than can be moved is the one between the disassembler subwindow
+and the log subwindow.</ul>
+
+<center>
+<p><br><img SRC="dbg_over.gif" NOSAVE height=616 width=782></center>
+
+<p><br>
+<br>
+<h2>
+<a NAME="regwin"></a>Register subwindow</h2>
+
+<table WIDTH="90%" >
+<tr>
+<td><img SRC="dbg_reg.gif" BORDER=0 height=130 width=117></td>
+
+<td WIDTH="30"></td>
+
+<td VALIGN=TOP>The register subwindow shows the current state of all the
+8080 registers any time the emulation is halted.&nbsp; It is automatically
+updated after each single step or other state change.&nbsp; This subwindow
+is grayed out while the emulator is running the 8080 processor.
+<p>The value for each register is given in two forms.&nbsp; The first form
+lists the register contents in hex (either 8b or 16b), the second form
+after the second '=' is the value in decimal.&nbsp; The flags register
+is somewhat different, in that the second form shows which flags are set
+mnemonically: S=sign, Z=zero, H=half carry, C=carry, P=parity.
+<p>Tick is the current emulated 8080 cycle count; it currently is not working.
+<p>This window is read-only.&nbsp; To modify the contents of a register,
+use the <u>SET</u> command via the command subwindow.</td>
+</tr>
+</table>
+
+<br>&nbsp;
+<h2>
+<a NAME="stackwin"></a>Stack subwindow</h2>
+
+<center><table WIDTH="90%" >
+<tr>
+<td><img SRC="dbg_stack.gif" BORDER=0 height=384 width=115></td>
+
+<td WIDTH="30"></td>
+
+<td VALIGN=TOP>The stack subwindow shows the region of memory surrounding
+the stack pointer, SP.&nbsp; The display shows 16-bit words, all even/odd
+aligned with the current SP value.&nbsp; The entry that corresponds to
+the top of stack (TOS) is shows highlighted in yellow.&nbsp; This subwindow
+is grayed out while the emulator is running the 8080 processor.
+<p>The region of memory being viewed can be manipulated in the usual ways
+via the scrollbar, or if the window has input focus, by the standard keyboard
+interface.&nbsp; As an extension of normal behavior, the HOME key can be
+used to scroll the window such that the TOS is visible.
+<p>Although this window automatically centers the display on the current
+TOS when the debugger is invoked, the window can be scrolled to any location
+in the 64K memory space.&nbsp; To make the scrolling fast, when the thumb
+is dragged, the window isn't updated; instead a small 4-digit hex number
+is shown, and the display is updated when the thumb is released.
+<p>The window is read-only.&nbsp; To modify the contents of the stack,
+or more generally any memory location, use the <u>ENTER</u>, <u>EB</u>,
+or <u>EA</u> commands via the command subwindow.</td>
+</tr>
+</table></center>
+
+<br>&nbsp;
+<h2>
+<a NAME="dasmwin"></a>Disassembly subwindow</h2>
+
+<center>
+<p><br><img SRC="dbg_dasm.gif" BORDER=0 height=244 width=648></center>
+
+<blockquote>The disassembly subwindow is used to display the program in
+memory using standard Intel 8080 mnemonics.&nbsp; If the instruction corresponding
+to the current PC is in the window, it is displayed with yellow highlighting,
+as shown above.&nbsp; This subwindow is grayed out while the emulator is
+running the 8080 processor.
+<p>Using standard windows scrollbar behavior, the user can change the region
+being displayed in the window.&nbsp; As an extension of normal windows
+scrollbar behavior, if the window has input focus, hitting the HOME key
+causes the display to scroll such that the line containing the current
+PC is positioned in the window.
+<p>Because updating the display is slow, dragging the thumb on the vertical
+scrollbar doesn't immediately scroll the display.&nbsp; Instead, a four-digit
+hex display is shown of which area of memory will be displayed when the
+thumb is released.
+<p>Note that scrolling backwards or jumping to an arbitrary starting location
+is problematic.&nbsp; This is because 8080 instructions can be one, two,
+or three bytes long.&nbsp; For example, when scrolling back one line, going
+back one byte might be a valid one byte opcode, or it might be the immediate
+data of a two-byte or three-byte instruction.&nbsp; Solace uses a heuristic
+to try and get a reliable "sync"; it goes back 10 instructions or so and
+disassembles forward.&nbsp; If the address of interest falls in the middle
+of an instruction in the resulting stream, it is assumed that the immediately
+preceding instruction start is the true instruction boundary.&nbsp; Although
+it works is most cases, the heuristic isn't foolproof, so be warned that
+this may happen if the disassembly seems goofy.
+<p>Note that two of the instructions have a red circle in the left column.&nbsp;
+A solid red circle (at $C02B, above) means that there is an active breakpoint
+on that instruction.&nbsp; A hollow red circle (at $C034, above) means
+that there is a disabled breakpoint on that instruction.
+<p>Breakpoints can be entered, listed, and manipulated via the command
+line interface, but this window provides a few shortcuts as well.
+<ul>
+<li>
+Holding down the CTRL key and left-clicking on a line causes a breakpoint
+to be set on that line.&nbsp; If there is already an active breakpoint
+on the line, it is disabled; if there is already a disabled breakpoint
+on that line, the breakpoint is killed (deleted).</li>
+</ul>
+
+<ul>
+<li>
+Double left clicking on a line causes a temporary breakpoint to be set
+on the line and 8080 execution is resumed until the line is reached or
+another breakpoint is encountered, whichever comes first.</li>
+</ul>
+
+<ul>
+<li>
+Right clicking on a line causes a pop-up menu to appear with a few choices;
+some choices will be grayed-out based on context:</li>
+</ul>
+
+<ul>
+<ul>
+<li>
+Add breakpoint</li>
+
+<li>
+Disable breakpoint</li>
+
+<li>
+Enable breakpoint</li>
+
+<li>
+Kill breakpoint</li>
+
+<li>
+Run to PC</li>
+
+<li>
+Home current PC</li>
+</ul>
+</ul>
+The integrated Solace 8080 debugger supports source code overlays.&nbsp;
+These are simply the .PRN files that are output by the standard CP/M ASM
+and MAC assemblers.&nbsp; Whenever a .ENT or .HEX file is loaded from the
+main menu, Solace looks in the same directory for a file with the same
+root name but with a .PRN suffix.&nbsp; If it is found, it is "autoloaded"
+as a source code overlay.&nbsp; Optionally, a user can manually load a
+source code overlay via the debugger command line interface via the "OVerlay"
+command.&nbsp; In either case, the OVerlay command has many forms which
+can be used to control how overlay information is managed and used.
+<p>Below appears three snippits of the disassembler window with different
+overlay modes enabled.&nbsp; In the "on" mode, whenever Solace needs to
+disassemble at a given instruction, it checks to see if there is a source
+code overlay matching that address.&nbsp; If there is a match, then the
+source code file is displayed.&nbsp; If there is no match, the line is
+just mechanically disassembled.&nbsp; In the "off" mode, it is as if there
+is no overlay in memory.&nbsp; In the "both" mode, if there is a source
+code overlay for a given address, it is displayed (but in gray) and the
+line is also mechanically disassembled.
+<p>In either "on" or "both" modes, the bytes of memory corresponding to
+the source line are compared against the actual memory contents.&nbsp;
+If they don't match, the source line is still printed, but it appears as
+red text instead of black.
+<center>
+<p><img SRC="ovl_on.gif" height=218 width=536>
+<br>Above: "overlay on"
+<p><img SRC="ovl_off.gif" height=219 width=537>
+<br>Above: "overlay off"
+<p><img SRC="ovl_both.gif" height=218 width=534>
+<br>Above: "overlay both"</center>
+
+<p><br>
+<p>More than one overlay can be in memory at one time.&nbsp; If one address
+has a match in more than one overlay, the most recently loaded or refreshed
+overlay is the one shown.&nbsp; In the cause of autoloaded overlays (i.e.,
+those loaded implictly as the result of loading a .hex or .ent file from
+the main menu), the overlay system can elect to dispose of an overlay if
+too little of the overlay is meaningful.&nbsp; Manually loaded overlays
+stay in memory until explicitly purged.
+<p>The overlay command takes many form so it is best to type "help overlay"
+in the debugger to get the rundown.
+<br>&nbsp;</blockquote>
+
+<h2>
+<a NAME="logwin"></a>Log subwindow</h2>
+
+<center><img SRC="dbg_log.gif" NOSAVE height=245 width=649></center>
+
+<blockquote>The log subwindow shows a history of commands that the user
+has typed in and the debugger responses.&nbsp; The user input is echoed
+with a grayed background to help distinguish commands from responses.
+<p>500 lines of history are maintained; lines older than that simply vanish.&nbsp;
+There is currently no way to log the output to a file, nor to copy a selection
+from the window.
+<p>The vertical scroll bar appears whenever there are enough lines in the
+command history to warrant it.&nbsp; The scrollbar responds to the typical
+scrollbar behavior: the window may be scrolled up/down a line/page at a
+time by clicking on the up/down arrows are above/below the thumb; the thumb
+can be dragged.&nbsp; If the log subwindow has input focus, which is achieved
+by clicking in the window or by manipulating the scrollbar, then the scrollbar
+responds to standard keyboard scrolling behavior.&nbsp; The up/down arrow
+keys move the display up/down one line; the up/down page keys scroll the
+display a page at a time.&nbsp; Typing the HOME key causes the window to
+scroll such that the last entry becomes visible.
+<br>&nbsp;</blockquote>
+
+<h2>
+<a NAME="cmdwin"></a>Command subwindow</h2>
+
+<center><img SRC="dbg_cmd.gif" NOSAVE height=24 width=650></center>
+
+<blockquote>The command subwindow accepts debugger commands from the user;
+a command is interpreted when the ENTER key (carriage return) is hit.
+<p>50 lines of command history are maintained; commands older than this
+are simply discarded.&nbsp; The user can access older commands via the
+up/down arrows; up-arrow corresponds to moving to older commands.&nbsp;
+To prevent tediously scrolling past commands which have been repeated,
+the command history mechanism will show a given command only once when
+scrolling up or down through the command history.
+<p>Note that some of the mouse command shortcuts in the disassembler subwindow
+"stuff" phantom commands into the command subwindow to cause the specified
+actions to happen.
+<p>A brief rundown of the debugger commands can be had at any time in the
+debugger by typing
+<blockquote><tt>help</tt></blockquote>
+without any arguments.&nbsp; Here is a key to interpreting the following
+table of commands:
+<ul>
+<li>
+<tt>&lt;foo></tt> means that <tt>foo</tt> isn't literal, just descriptive
+of what the argument is.</li>
+
+<li>
+Things in square brackets, like <tt>[foo]</tt>, means it is an optional
+argument.</li>
+
+<li>
+Ellipses (<tt>...</tt>) means that there can be a number of subsequent
+arguments.</li>
+
+<li>
+Command names can be abbreviated in many cases; below the necessary part
+is shown in caps, while the optional part is in lower case and inside parentheses.</li>
+
+<li>
+Numeric arguments are hex by default, but this can be overridden to be
+decimal by starting the number with a "#" character.</li>
+
+<li>
+The command line is case insensitive except for the string arguments to
+the <u>EA</u> and <u>LA</u> commands.</li>
+</ul>
+Here, then, is the list of commands:
+<blockquote><tt>memory commands:</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; DB&nbsp;&nbsp; &lt;start> [&lt;end>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+dump bytes</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; DW&nbsp;&nbsp; &lt;start> [&lt;end>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+dump words</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; DA&nbsp;&nbsp; &lt;start> [&lt;end>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+dump ascii</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; EB&nbsp;&nbsp; &lt;start> aa bb ...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+enter bytes (also EN(ter))</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; EA&nbsp;&nbsp; &lt;start> abcde...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+enter ascii</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; FILL &lt;start> &lt;end> &lt;bb>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+fill block</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; LB&nbsp;&nbsp; &lt;start> &lt;end> aa bb ...&nbsp;
+locate bytes</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; LA&nbsp;&nbsp; &lt;start> &lt;end> abcde...&nbsp;&nbsp;
+locate ascii</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; MM&nbsp;&nbsp; &lt;start> &lt;end> &lt;dest>&nbsp;&nbsp;&nbsp;&nbsp;
+move memory</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; CM&nbsp;&nbsp; &lt;start> &lt;end> &lt;dest>&nbsp;&nbsp;&nbsp;&nbsp;
+compare memory</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; SM&nbsp;&nbsp; &lt;start> &lt;end> aa bb ...&nbsp;
+show matching bytes</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; DASM &lt;start> [&lt;end>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+disassemble</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; LOAD&nbsp; &lt;fname>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+load .ent or .hex binary file</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; SAVE&nbsp; &lt;start> &lt;end> &lt;fname&nbsp;&nbsp;&nbsp;
+save binary to .ent file</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; SAVEH &lt;start> &lt;end> &lt;fname>&nbsp;&nbsp;
+save binary to .hex file</tt>
+<p><tt>execution commands:</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; RESET&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+reset uP</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; N(ext)&nbsp;&nbsp;&nbsp; [&lt;nnnn>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+step over n ops</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; S(tep)&nbsp;&nbsp;&nbsp; [&lt;nnnn>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+step in n ops</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; EX(ecute) [&lt;nnnn>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+continue execution</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; C(ont)&nbsp;&nbsp;&nbsp; [&lt;nnnn>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+synonym for EX</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; SET &lt;reg> &lt;nnnn>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+modify register</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; INC(lude) &lt;filename>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+perform a file of commands</tt>
+<p><tt>breakpoint commands:</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; TO&nbsp;&nbsp;&nbsp; aaaa&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+run to PC=aaaa</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; BP(c) aaaa&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+break&nbsp; PC=aaaa</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; BR(b) aaaa [dd [mm]]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+break read&nbsp; byte addr=aaaa, data=dd,&nbsp;&nbsp; mask=mm</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; BRW&nbsp;&nbsp; aaaa [dddd [mmmm]]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+break read&nbsp; word addr=aaaa, data=dddd, mask=mmmm</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; BW(b) aaaa [dd [mm]]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+break write byte addr=aaaa, data=dd,&nbsp;&nbsp; mask=mm</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; BWW&nbsp;&nbsp; aaaa [dddd [mmmm]]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+break write word addr=aaaa, data=dddd, mask=mmmm</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; BI(n)&nbsp;&nbsp; aa [dd [mm]]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+break in&nbsp; port=aa, data=dd, mask=mm</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; BO(ut)&nbsp; aa [dd [mm]]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+break out port=aa, data=dd, mask=mm</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; BL(ist)&nbsp;&nbsp;&nbsp; [&lt;nn>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+breakpoint list&nbsp;&nbsp;&nbsp; all/nn</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; BD(isable) [&lt;nn>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+breakpoint disable all/nn</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; BE(nable)&nbsp; [&lt;nn>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+breakpoint enable&nbsp; all/nn</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; BK(ill)&nbsp;&nbsp;&nbsp; [&lt;nn>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+breakpoint remove&nbsp; all/nn</tt>
+<p><tt>misc commands:</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; OV(erlay) [&lt;file[.prn]>|&lt;id>] [OFF|ON|BOTH|REFRESH|KILL]&nbsp;
+source code overlay</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; KEY &lt;nn>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+force a keystroke</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; H(elp) [&lt;cmd>]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+command summary</tt>
+<br><tt>&nbsp;&nbsp;&nbsp; EXIT | X(it)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+close debugger</tt></blockquote>
+
+<p><br>There is a detailed command description for each debugger command,
+accessed by typing
+<blockquote><tt>help &lt;command></tt></blockquote>
+
+<h2>
+<a NAME="breaknotes"></a>Brief note on breakpoints</h2>
+There are two types of breakpoints: PC breakpoints, and data breakpoints
+(read byte, read word, write byte, write word, in, and out).&nbsp; It should
+be noted that PC breakpoints are triggered before the instruction at the
+specified address is executed, while data breakpoints occur after the instruction
+that triggered the breakpoint is executed.</blockquote>
+</blockquote>
+
+<hr SIZE=3 WIDTH="80%">
+<p>Back to <a href="solace.html">Solace</a> main page.
+<p>Last update: May 1, 2002
+<br>&nbsp;
+</body>
+</html>

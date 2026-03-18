@@ -1,0 +1,840 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDR_MENU_MAIN MENU DISCARDABLE 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Load Program...",            IDM_FILE_LOADPROGRAM
+        MENUITEM "Load &ROM...",                IDM_FILE_LOADROM
+        MENUITEM "&Disk Factory...",            IDM_FILE_DISKFACTORY
+        MENUITEM "Run S&cript...",              IDM_FILE_SCRIPT
+        MENUITEM "&Snapshot",                   IDM_FILE_SNAPSHOT
+        MENUITEM "E&xit",                       IDM_FILE_EXIT
+    END
+    POPUP "&Processor"
+    BEGIN
+        MENUITEM "&Reset",                      IDM_PROC_WARMBOOT
+        MENUITEM "&Power cycle",                IDM_PROC_COLDBOOT
+    END
+    POPUP "&Windows"
+    BEGIN
+        MENUITEM "Tape &1",                     IDM_WIN_TAPE1
+        MENUITEM "Tape &2",                     IDM_WIN_TAPE2
+        MENUITEM "&Debugger",                   IDM_WIN_DEBUG
+        MENUITEM "&Options",                    IDM_WIN_OPTIONS
+    END
+    POPUP "&Options"
+    BEGIN
+        MENUITEM "Dipswitch &1",                IDM_OPTIONS_DIP1
+        MENUITEM "Dipswitch &2",                IDM_OPTIONS_DIP2
+        MENUITEM "Dipswitch &3",                IDM_OPTIONS_DIP3
+        MENUITEM "Dipswitch &4",                IDM_OPTIONS_DIP4
+        MENUITEM "&8080 Speed",                 IDM_OPTIONS_CPU
+        MENUITEM "&Display",                    IDM_OPTIONS_DISPLAY
+        MENUITEM "&Tape Players",               IDM_OPTIONS_TAPES
+        MENUITEM "&Northstar Disk",             IDM_OPTIONS_NSDISK
+        MENUITEM "&Character Set",              IDM_OPTIONS_CHARSET
+        MENUITEM "&Audio",                      IDM_OPTIONS_SOUNDS
+        MENUITEM SEPARATOR
+        MENUITEM "&Save Options",               IDM_OPTIONS_SAVE
+    END
+    POPUP "&Help", HELP
+    BEGIN
+        MENUITEM "&Key Mapping...",             IDM_HELP_KEYS
+        MENUITEM "&Options...",                 IDM_HELP_OPTIONS
+        MENUITEM "&Debugger...",                IDM_HELP_DEBUG
+        MENUITEM "&Virtual tapes...",           IDM_HELP_TAPES
+        MENUITEM "N* Disk System...",           IDM_HELP_NSDISK
+        MENUITEM "CP/M...",                     IDM_HELP_CPM
+        MENUITEM SEPARATOR
+        MENUITEM "&About...",                   IDM_HELP_CREDITS
+    END
+END
+
+IDR_MENU_TAPE MENU DISCARDABLE 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New",                        IDM_SVT_NEW
+        MENUITEM "&Load...",                    IDM_SVT_LOAD
+        MENUITEM "Sa&ve",                       IDM_SVT_SAVE
+        MENUITEM "Save &As...",                 IDM_SVT_SAVEAS
+        MENUITEM SEPARATOR
+        MENUITEM "Set &Time...",                IDM_SVT_TIME
+        MENUITEM SEPARATOR
+        MENUITEM "&Play",                       IDM_SVT_PLAY
+        MENUITEM "&Stop",                       IDM_SVT_STOP
+        MENUITEM "&Forward",                    IDM_SVT_FWD
+        MENUITEM "&Rewind",                     IDM_SVT_REW
+        MENUITEM "&Eject",                      IDM_SVT_EJECT
+        MENUITEM "Record",                      IDM_SVT_RECORD
+    END
+    MENUITEM "&Label...",                   IDM_SVT_LABEL
+END
+
+IDR_MENU_DISK MENU DISCARDABLE 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "New",                         IDM_DISKFILE_NEW
+        MENUITEM "&Inspect...",                 IDM_DISKFILE_INSPECT
+        MENUITEM "Save &As...",                 IDM_DISKFILE_SAVEAS
+        MENUITEM "E&xit",                       IDM_DISKFILE_EXIT
+    END
+END
+
+IDR_MENU_DISK2 MENU DISCARDABLE 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "New",                         IDM_DISKFILE_NEW
+        MENUITEM "&Inspect...",                 IDM_DISKFILE_INSPECT
+        MENUITEM "&Save",                       IDM_DISKFILE_SAVE
+        MENUITEM "&Dump",                       IDM_DISKFILE_DUMP
+        MENUITEM "E&xit",                       IDM_DISKFILE_EXIT
+    END
+END
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_HELP_CREDITS DIALOG DISCARDABLE  80, 80, 217, 102
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CTEXT           "Solace -- Sol Anachronistic Computer Emulation\nVersion 3.2, Sep 26, 2005\n\nA Sol-20 Emulator for Windows\n© Jim Battle, Slash && Burn Software, 2000-2005",
+                    IDC_STATIC,7,7,176,42
+    LTEXT           "Z80 emulation code © Marat Fayzullin 1994,1995,1996,1997",
+                    IDC_STATIC,7,81,203,12
+    CTEXT           "For updates and other Sol-related items, come visit",
+                    IDC_STATIC,19,53,171,10
+    ICON            IDI_ICON1,IDC_STATIC,190,7,20,20
+    PUSHBUTTON      "http://www.thebattles.net/sol20/sol.html",
+                    IDC_BUTTON_SOLPAGE,25,64,158,11,NOT WS_TABSTOP
+END
+
+IDD_HELP_KEYS DIALOG DISCARDABLE  50, 50, 272, 135
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Key Mapping"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "The keys on the PC keyboard map to the same keys on the Sol, with a few exceptions.  The Sol has some keys that don't appear on a PC keyboard, and have been mapped to the following function keys.",
+                    IDC_STATIC,7,7,258,28,NOT WS_GROUP
+    LTEXT           "<F1> is the REPEAT key\n<F2> is the MODE key\n<F3> is the CLEAR key\n<F4> is the LOAD key",
+                    IDC_STATIC,25,37,132,34
+    LTEXT           "Like the Sol, there is no typematic action unless the REPEAT key is held down.\nAnd don't forget, <CAPSLOCK><REPEAT> is used to reset the machine.",
+                    IDC_STATIC,7,106,258,22
+    LTEXT           "<F5> is the halt/run debugger key\n<F6> is the ""step over"" key in debug mode\n<F7> is the ""step into"" key in debug mode",
+                    IDC_STATIC,25,76,150,27
+END
+
+IDD_DIPSW1 DIALOG DISCARDABLE  0, 0, 186, 130
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "1 = reset",IDC_DIP_1,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,33,43,10
+    CONTROL         "2 = n/c",IDC_DIP_2,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,44,39,10
+    CONTROL         "3 = blank ctl chars",IDC_DIP_3,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,55,74,10
+    CONTROL         "4 = display polarity",IDC_DIP_4,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,18,66,73,10
+    CONTROL         "5 = blink cursor",IDC_DIP_5,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,77,64,10
+    CONTROL         "6 = solid cursor",IDC_DIP_6,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,88,63,10
+    LTEXT           "Dipswitch SW-1 controls some of the display generation options.",
+                    IDC_STATIC,7,7,172,18
+END
+
+IDD_DIPSW2 DIALOG DISCARDABLE  0, 0, 186, 130
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "",IDC_DIP_1,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,115,
+                    50,10,8
+    CONTROL         "",IDC_DIP_2,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,103,
+                    50,10,8
+    CONTROL         "",IDC_DIP_3,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,91,50,
+                    10,8
+    CONTROL         "",IDC_DIP_4,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,79,50,
+                    10,8
+    CONTROL         "",IDC_DIP_5,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,67,50,
+                    10,8
+    CONTROL         "",IDC_DIP_6,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,55,50,
+                    10,8
+    CONTROL         "",IDC_DIP_7,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,43,50,
+                    10,8
+    CONTROL         "",IDC_DIP_8,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,31,50,
+                    10,8
+    LTEXT           "SW-2 are the sense switches.  Note that they are active low polarity (on=0, off=1).",
+                    IDC_STATIC,7,7,154,22
+    LTEXT           "7",IDC_STATIC,33,40,8,8
+    LTEXT           "6",IDC_STATIC,45,40,8,8
+    LTEXT           "5",IDC_STATIC,57,40,8,8
+    LTEXT           "4",IDC_STATIC,69,40,8,8
+    LTEXT           "3",IDC_STATIC,81,40,8,8
+    LTEXT           "2",IDC_STATIC,93,40,8,8
+    LTEXT           "1",IDC_STATIC,105,40,8,8
+    LTEXT           "0",IDC_STATIC,117,40,8,8
+END
+
+IDD_DIPSW3 DIALOG DISCARDABLE  0, 0, 186, 130
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "1 = 75 baud",IDC_DIP_1,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,33,54,10
+    CONTROL         "2 = 110 baud",IDC_DIP_2,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,44,58,10
+    CONTROL         "3 = 150 baud",IDC_DIP_3,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,55,58,10
+    CONTROL         "4 = 300 baud",IDC_DIP_4,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,66,58,10
+    CONTROL         "5 = 600 baud",IDC_DIP_5,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,77,58,10
+    CONTROL         "6 = 1200 baud",IDC_DIP_6,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,88,62,10
+    CONTROL         "7 = 2400 baud",IDC_DIP_7,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,99,62,10
+    CONTROL         "8 = 9600 baud",IDC_DIP_8,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,110,62,10
+    LTEXT           "SW-3 controls the baud rate for the serial port.  Note that only one can be on at once.",
+                    IDC_STATIC,7,7,154,22
+END
+
+IDD_DIPSW4 DIALOG DISCARDABLE  0, 0, 186, 130
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "1 = odd parity",IDC_DIP_1,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,33,65,10
+    CONTROL         "",IDC_DIP_2,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,18,44,
+                    10,8
+    CONTROL         "",IDC_DIP_3,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,18,55,
+                    10,8
+    CONTROL         "4 = one stop bit (otherwise 2)",IDC_DIP_4,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,18,66,115,10
+    CONTROL         "5 = parity enable",IDC_DIP_5,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,77,72,10
+    CONTROL         "6 = full duplex",IDC_DIP_6,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,18,88,59,10
+    LTEXT           "SW-4 controls serial port configuration.",IDC_STATIC,7,
+                    7,172,22
+    LTEXT           "2,3: 11=5b, 01=6b, 10=7b, 00=8b",IDC_STATIC,30,48,119,8
+END
+
+IDD_CHARSET DIALOG DISCARDABLE  0, 0, 186, 130
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Dudley Henderson Mode",IDC_CGEN_DH,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,18,54,101,10
+    LTEXT           "Pick method of character generation.  DH mode causes ""OUT 0FFH"" to toggle between the normal and alternate fonts.  Very non-standard.",
+                    IDC_STATIC,7,7,155,33
+    COMBOBOX        IDC_CGEN_BASEFONT,18,70,68,40,CBS_DROPDOWNLIST | 
+                    WS_TABSTOP
+    LTEXT           "Normal Font",IDC_STATIC,91,71,43,12
+    COMBOBOX        IDC_CGEN_ALTFONT,18,89,68,38,CBS_DROPDOWNLIST | 
+                    WS_TABSTOP
+    LTEXT           "Alternate Font",IDC_STATIC_ALT,91,92,61,12
+END
+
+IDD_SVT DIALOG DISCARDABLE  0, 0, 186, 130
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "Tape player configuration",IDC_STATIC,7,7,172,22
+    CONTROL         "Real-time",IDC_SVT_SPEEDREAL,"Button",
+                    BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,23,39,45,10
+    CONTROL         "Fast",IDC_SVT_SPEEDFAST,"Button",BS_AUTORADIOBUTTON | 
+                    WS_TABSTOP,23,51,29,10
+    GROUPBOX        "Tape speed",IDC_STATIC,18,28,55,35
+    CONTROL         "Ignore baud rate",IDC_SVT_IGNOREBAUD,"Button",
+                    BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,22,74,68,10
+    CONTROL         "Allow forcing motor enable",IDC_SVT_MOTORBUT,"Button",
+                    BS_AUTOCHECKBOX | WS_GROUP | WS_TABSTOP,22,91,99,10
+END
+
+IDD_SVTTIME DIALOG DISCARDABLE  0, 0, 186, 95
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Set Time"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,72,74,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,129,74,50,14
+    EDITTEXT        IDC_SVT_TIME,38,38,40,14,ES_AUTOHSCROLL
+    LTEXT           "Specify the time you want to jump to on the virtual tape.  Enter a decimal number (eg, 133.5)",
+                    IDC_STATIC,7,7,172,18
+    LTEXT           "seconds",IDC_STATIC,84,41,28,8
+END
+
+IDD_SVTTAPELABEL DIALOG DISCARDABLE  0, 0, 244, 146
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Tape Label"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,131,125,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,187,125,50,14
+    EDITTEXT        IDC_SVT_TAPELABEL,7,7,230,96,ES_MULTILINE | 
+                    ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN
+    CONTROL         "Label Editing enabled",IDC_CHECK_EDITTAPELABEL,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,7,109,84,10
+    CONTROL         "Tape write protect",IDC_CHECK_WRITEPROTECT,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,7,123,73,10
+END
+
+IDD_OPTIONS DIALOG DISCARDABLE  0, 0, 245, 135
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Options"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LISTBOX         IDC_LIST_CATEGORY,13,14,50,92,WS_TABSTOP
+    GROUPBOX        "Category",IDC_STATIC,7,4,63,104
+    PUSHBUTTON      "Help",IDC_OPTION_HELP,14,114,50,14
+END
+
+IDD_CPU DIALOG DISCARDABLE  0, 0, 186, 130
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    GROUPBOX        "8080 Speed",IDC_STATIC,39,31,60,62
+    CONTROL         "2.04 MHz",IDC_CPU_2_04MHZ,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,46,43,47,10
+    CONTROL         "2.38 MHz",IDC_CPU_2_38MHZ,"Button",BS_AUTORADIOBUTTON,
+                    46,55,47,10
+    CONTROL         "2.86 MHz",IDC_CPU_2_86MHZ,"Button",BS_AUTORADIOBUTTON,
+                    46,67,47,10
+    CONTROL         "Maximum",IDC_CPU_999MHZ,"Button",BS_AUTORADIOBUTTON,46,
+                    78,45,10
+    LTEXT           "This regulates the speed of the emulated 8080 processor.  (2.04 MHz was standard).",
+                    IDC_STATIC,7,7,145,20
+    CONTROL         "Show actual CPU speed on status bar",IDC_CPU_STATS,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,7,104,136,10
+END
+
+IDD_DISPLAY DIALOG DISCARDABLE  0, 0, 186, 130
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "This controls the color of the monitor:",IDC_STATIC,7,7,
+                    131,13
+    GROUPBOX        "Phosphor",IDC_STATIC,33,23,63,47
+    CONTROL         "White",IDC_DISP_WHITE,"Button",BS_AUTORADIOBUTTON,41,34,
+                    35,10
+    CONTROL         "Green",IDC_DISP_GREEN,"Button",BS_AUTORADIOBUTTON,41,45,
+                    35,10
+    CONTROL         "Amber",IDC_DISP_AMBER,"Button",BS_AUTORADIOBUTTON,41,56,
+                    36,10
+    CONTROL         "Hide Mouse",IDC_DISP_HIDEMOUSE,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,41,105,54,10
+    LTEXT           "Selecting this prevents the mouse from obscuring the emulated monitor display:",
+                    IDC_STATIC,7,81,139,19
+END
+
+IDD_NSTAR_OPTS DIALOG DISCARDABLE  0, 0, 186, 130
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Northstar Disk Controller is Present",
+                    IDC_NSCTRLR_PRESENT,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,7,7,125,10
+    GROUPBOX        "Number of disk drives",IDC_NSCTRLR_STATIC1,23,22,110,25
+    CONTROL         "1",IDC_NSCTRLR_D1,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,31,33,20,10
+    CONTROL         "2",IDC_NSCTRLR_D2,"Button",BS_AUTORADIOBUTTON,56,33,20,
+                    10
+    CONTROL         "3",IDC_NSCTRLR_D3,"Button",BS_AUTORADIOBUTTON,81,33,20,
+                    10
+    CONTROL         "4",IDC_NSCTRLR_D4,"Button",BS_AUTORADIOBUTTON,106,33,20,
+                    10
+    COMBOBOX        IDC_NSCTRLR_BASEADDR,30,62,48,65,CBS_DROPDOWNLIST | 
+                    WS_TABSTOP
+    LTEXT           "Base Address",IDC_NSCTRLR_STATIC2,85,64,52,10
+    CONTROL         "Enable Driver Checking",IDC_NSCTRLR_DEBUG,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,29,91,91,10
+END
+
+IDD_DBGALERT DIALOG DISCARDABLE  0, 0, 186, 95
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "Warning message"
+FONT 8, "MS Sans Serif"
+BEGIN
+    PUSHBUTTON      "Ignore now",IDC_DBGALERT_IGNORE,124,34,55,14
+    PUSHBUTTON      "Ignore always",IDC_DBGALERT_NEVER,124,54,55,14
+    PUSHBUTTON      "Debug it",IDC_DBGALERT_DEBUG,124,74,55,14
+    LTEXT           "Your ad here",IDC_DBGALERT_TEXT,7,7,106,81
+    ICON            "",IDC_DBGALERT_ICON,139,7,20,20
+END
+
+IDD_DISKPROPS DIALOGEX 0, 0, 248, 151
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL         "Northstar",IDC_DISK_TYPE_NS,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP | WS_TABSTOP,84,25,45,10
+    CONTROL         "Helios",IDC_DISK_TYPE_HELIOS,"Button",
+                    BS_AUTORADIOBUTTON | WS_TABSTOP,131,25,35,10
+    CONTROL         "Single",IDC_DISK_DENSITY_SINGLE,"Button",
+                    BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,84,43,35,10
+    CONTROL         "Double",IDC_DISK_DENSITY_DOUBLE,"Button",
+                    BS_AUTORADIOBUTTON | WS_TABSTOP,131,43,39,10
+    CONTROL         "Single",IDC_DISK_SIDES_SINGLE,"Button",
+                    BS_AUTORADIOBUTTON | WS_GROUP | WS_TABSTOP,84,61,35,10
+    CONTROL         "Double",IDC_DISK_SIDES_DOUBLE,"Button",
+                    BS_AUTORADIOBUTTON | WS_TABSTOP,131,61,39,10
+    CTEXT           "",IDC_DISK_TRACKS,80,79,22,10,NOT WS_GROUP,
+                    WS_EX_STATICEDGE
+    CTEXT           "",IDC_DISK_SECTORS,80,97,22,10,NOT WS_GROUP,
+                    WS_EX_STATICEDGE
+    CONTROL         "Write Protect",IDC_DISK_WP,"Button",BS_AUTOCHECKBOX | 
+                    BS_LEFTTEXT | WS_GROUP | WS_TABSTOP,30,115,63,10
+    LTEXT           "Path",IDC_STATIC,7,7,20,10
+    RTEXT           "Disk Type",IDC_STATIC,7,25,65,11
+    RTEXT           "Density",IDC_STATIC,7,43,65,10
+    RTEXT           "Sides",IDC_STATIC,7,61,65,10
+    RTEXT           "Tracks/Side",IDC_STATIC,7,79,65,10
+    RTEXT           "Sectors/Track",IDC_STATIC,7,97,65,10
+    LTEXT           "Static",IDC_DISK_PATH,32,7,208,10,SS_SUNKEN
+    GROUPBOX        "",IDC_STATIC,78,19,99,18
+    GROUPBOX        "",IDC_STATIC,78,37,99,18
+    GROUPBOX        "",IDC_STATIC,78,55,99,18
+    COMBOBOX        IDC_DISK_BOOT,80,132,60,40,CBS_DROPDOWNLIST | WS_VSCROLL | 
+                    WS_TABSTOP
+    LTEXT           "Boot Tracks",IDC_STATIC_BOOT,31,136,40,8
+END
+
+IDD_DISKLABEL DIALOG DISCARDABLE  0, 0, 248, 151
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    EDITTEXT        IDC_DISKLABEL_EDIT,7,7,234,119,ES_MULTILINE | 
+                    ES_WANTRETURN | WS_VSCROLL
+    CONTROL         "Allow label edit",IDC_DISKLABEL_ENABLE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,7,134,63,10
+END
+
+IDD_DISKCONTAINER DIALOG DISCARDABLE  0, 0, 275, 190
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Disk Factory"
+FONT 8, "MS Sans Serif"
+BEGIN
+END
+
+IDD_DISKPROPS2 DIALOGEX 0, 0, 248, 151
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CTEXT           "",IDC_DISK_TRACKS,80,79,22,10,NOT WS_GROUP,
+                    WS_EX_STATICEDGE
+    CTEXT           "",IDC_DISK_SECTORS,80,97,22,10,NOT WS_GROUP,
+                    WS_EX_STATICEDGE
+    CONTROL         "Write Protect",IDC_DISK_WP,"Button",BS_AUTOCHECKBOX | 
+                    BS_LEFTTEXT | WS_GROUP | WS_TABSTOP,29,115,63,10
+    LTEXT           "Path",-1,7,7,20,10
+    RTEXT           "Disk Type",-1,7,25,65,11
+    RTEXT           "Density",-1,7,43,65,10
+    RTEXT           "Sides",-1,7,61,65,10
+    RTEXT           "Tracks/Side",-1,7,79,65,10
+    RTEXT           "Sectors/Track",-1,7,97,65,10
+    LTEXT           "Static",IDC_DISK_PATH,32,7,208,10,SS_SUNKEN
+    CONTROL         "",IDC_VDINSPECT_FORMAT,"Static",SS_LEFTNOWORDWRAP | 
+                    WS_GROUP,80,25,76,10,WS_EX_STATICEDGE
+    CONTROL         "",IDC_VDINSPECT_DENSITY,"Static",SS_LEFTNOWORDWRAP | 
+                    WS_GROUP,80,43,76,10,WS_EX_STATICEDGE
+    CONTROL         "",IDC_VDINSPECT_SIDES,"Static",SS_LEFTNOWORDWRAP | 
+                    WS_GROUP,80,61,76,10,WS_EX_STATICEDGE
+END
+
+IDD_DF_CONFIRM DIALOG DISCARDABLE  0, 0, 186, 95
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Confirm"
+FONT 8, "MS Sans Serif"
+BEGIN
+    PUSHBUTTON      "Cancel",IDCANCEL,129,74,50,14
+    LTEXT           "You have made changes to this disk,\nbut haven't saved them yet.\n\nWhat do you want to do?",
+                    IDC_STATIC,47,15,132,42
+    PUSHBUTTON      "&Save",ID_DFCONFIRM_SAVE,7,74,50,14
+    PUSHBUTTON      "&Forget them",ID_DFCONFIRM_FORGET,65,74,56,14
+    ICON            "",IDC_DFCONFIRM_ICON,7,24,21,20
+END
+
+IDD_AUDIOPROPS DIALOG DISCARDABLE  0, 0, 186, 130
+STYLE WS_CHILD
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "Slider1",IDC_AUDIO_VOL_INTEN,"msctls_trackbar32",
+                    TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,74,45,90,15
+    CONTROL         "Slider1",IDC_AUDIO_VOL_DISK,"msctls_trackbar32",
+                    TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,74,93,90,15
+    CONTROL         "Slider1",IDC_AUDIO_VOL_FAN,"msctls_trackbar32",TBS_BOTH | 
+                    TBS_NOTICKS | WS_TABSTOP,74,69,90,15
+    GROUPBOX        "EI/DI audio",IDC_STATIC,7,38,159,24
+    GROUPBOX        "Fan noise",IDC_STATIC,7,62,159,24
+    GROUPBOX        "Disk noise",IDC_STATIC,7,87,159,24
+    PUSHBUTTON      "Capture...",IDC_BUT_AUDIO_START,116,20,44,12
+    CONTROL         "Enable audio",IDC_AUDIO_EN,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,7,8,57,10
+    CTEXT           "44 KHz",IDC_STATIC_AUDIO_RATE,22,21,34,11,SS_SUNKEN
+    CTEXT           "16 bits",IDC_STATIC_AUDIO_BITS,61,21,29,11,SS_SUNKEN
+    LTEXT           "Volume",IDC_STATIC,48,96,24,8
+    LTEXT           "Volume",IDC_STATIC,48,48,24,8
+    LTEXT           "Volume",IDC_STATIC,48,72,24,8
+    GROUPBOX        "Capture WAV",IDC_STATIC,110,8,56,30
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_HELP_CREDITS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 210
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 93
+    END
+
+    IDD_HELP_KEYS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 265
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 128
+    END
+
+    IDD_DIPSW1, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 123
+    END
+
+    IDD_DIPSW2, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 123
+    END
+
+    IDD_DIPSW3, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 123
+    END
+
+    IDD_DIPSW4, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 123
+    END
+
+    IDD_CHARSET, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 123
+    END
+
+    IDD_SVT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 123
+    END
+
+    IDD_SVTTIME, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 88
+    END
+
+    IDD_SVTTAPELABEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 237
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 139
+    END
+
+    IDD_OPTIONS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 238
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 128
+    END
+
+    IDD_CPU, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 123
+    END
+
+    IDD_DISPLAY, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 123
+    END
+
+    IDD_NSTAR_OPTS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 123
+    END
+
+    IDD_DBGALERT, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 88
+    END
+
+    IDD_DISKPROPS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 240
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 144
+    END
+
+    IDD_DISKLABEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 241
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 144
+    END
+
+    IDD_DISKCONTAINER, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 268
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 183
+    END
+
+    IDD_DISKPROPS2, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 240
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 144
+    END
+
+    IDD_DF_CONFIRM, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 88
+    END
+
+    IDD_AUDIOPROPS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 178
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 123
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_ICON1               ICON    DISCARDABLE     "icon1.ico"
+IDI_ICON2               ICON    DISCARDABLE     "icon2.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_DIGITS              BITMAP  DISCARDABLE     "digits.bmp"
+IDR_TOOLBAR             BITMAP  DISCARDABLE     "toolbar.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Toolbar
+//
+
+IDR_TOOLBAR TOOLBAR DISCARDABLE  20, 20
+BEGIN
+    BUTTON      ID_TBIMG_TAPE1
+    BUTTON      ID_TBIMG_TAPE2
+    BUTTON      ID_TBIMG_DISKOFF
+    BUTTON      ID_TBIMG_DISKON
+    BUTTON      ID_TBIMG_DISKOFFOPEN
+    BUTTON      ID_TBIMG_DISKONOPEN
+    BUTTON      ID_TBIMG_PROP
+    BUTTON      ID_TBIMG_DEBUG
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDM_FILE_LOADROM        "Load a new personality module ROM and cold reset"
+    IDM_FILE_LOADPROGRAM    "Load a binary file into the memory"
+    IDM_FILE_SNAPSHOT       "Save an image of the screen in snap0000.bmp"
+    IDM_FILE_SAVEOPTIONS    "Save configuration to solace.ini file"
+    IDM_FILE_EXIT           "Terminates the program"
+    IDM_PROC_COLDBOOT       "Restart the simulation, including initializing memory"
+    IDM_PROC_2_04MHZ        "Run the 8080 at 2.04 MHz (most common speed)"
+    IDM_PROC_2_38MHZ        "Run the 8080 at 2.38 MHz"
+    IDM_PROC_2_86MHZ        "Run the 8080 at 2.86 MHz"
+    IDM_PROC_999MHZ         "Let the 8080 run as fast as possible"
+    IDM_PROC_WARMBOOT       "Reset the processor without affecting memory state"
+    IDM_DISP_WHITE          "Monitor has white phosphor"
+    IDM_DISP_GREEN          "Monitor has green phosphor"
+    IDM_DISP_AMBER          "Monitor has amber phosphor"
+    IDM_DISP_HIDEMOUSE      "Hide mouse when it is over the screen image"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDM_DISP_STATS          "Display simulated 8080 speed and x86 load on status bar"
+    IDM_HELP_CREDITS        "Program credits and revision information"
+    IDM_HELP_KEYS           "Display chart of special keyboard keys"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDM_HELP_DEBUG          "Get HTML help on using the 8080 debugger"
+    IDM_HELP_TAPES          "Get HTML help on using virtual tapes"
+    IDM_FILE_SCRIPT         "Read in a file as if typed from the keyboard"
+    IDM_WIN_TAPE1           "Toggle visibility of the dialog for Tape player 1"
+    IDM_WIN_TAPE2           "Toggle visibility of the dialog for Tape player 2"
+    IDM_WIN_DEBUG           "Toggle visibility of the 8080 debugger window"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDM_OPTIONS_CPU         "Regulate the speed of the emulated 8080 CPU"
+    IDM_OPTIONS_DISPLAY     "Change preferences for emulated monitor"
+    IDM_OPTIONS_TAPES       "Configure emulation of cassette tape playes"
+    IDM_OPTIONS_NSDISK      "Configure the Northstar disk controller system"
+    IDM_OPTIONS_CHARSET     "Choose between character generators"
+    IDM_OPTIONS_SAVE        "Save currently selected options to solace.ini"
+    IDM_HELP_NSDISK         "Get HTML help on using the Northstar disk subsystem"
+    IDM_HELP_CPM            "Get some help in running CP/M on Solace"
+    IDM_HELP_OPTIONS        "Get an explanation of the configuration options"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDM_OPTIONS_DIP1        "Toggle buttons on dipswitch 1 (display options)"
+    IDM_OPTIONS_DIP2        "Toggle buttons on dipswitch 2 (sense switches)"
+    IDM_OPTIONS_DIP3        "Toggle buttons on dipswitch 3 (serial port baud rate)"
+    IDM_OPTIONS_DIP4        "Toggle buttons on dipswitch 4 (serial port options)"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDM_WIN_OPTIONS         "Toggle visibility of the options dialog"
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

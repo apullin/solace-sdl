@@ -1,0 +1,377 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Jim Battle">
+   <meta name="GENERATOR" content="Mozilla/4.79 [en] (Win98; U) [Netscape]">
+   <title>Solace -- Sol Anachronistic Computer Emulation</title>
+</head>
+<body text="#000000" bgcolor="#F1F1F1" link="#0000FF" vlink="#FF0000" alink="#000088">
+
+<center>
+<hr WIDTH="90%"><font size=+3>Solace Configuration Options</font>
+<br>
+<hr WIDTH="90%"></center>
+
+<blockquote>
+<blockquote>
+<li>
+<a href="#Introduction">Introduction</a></li>
+
+<li>
+<a href="#DIP1">DIP Switch 1 Options</a></li>
+
+<li>
+<a href="#DIP2">DIP Switch 2 Options</a></li>
+
+<li>
+<a href="#DIP3">DIP Switch 3 Options</a></li>
+
+<li>
+<a href="#DIP4">DIP Switch 4 Options</a></li>
+
+<li>
+<a href="#CPU">8080 Speed Options</a></li>
+
+<li>
+<a href="#Display">Display Options</a></li>
+
+<li>
+<a href="#Tape">Tape Player Options</a></li>
+
+<li>
+<a href="#NSDisk">Northstar Disk Controller Options</a></li>
+
+<li>
+<a href="#Chargen">Character Set Options</a></li>
+
+<li>
+<a href="solace_options.html#Audio">Audio Options</a></li>
+</blockquote>
+</blockquote>
+
+<center>
+<hr WIDTH="90%"></center>
+
+<blockquote>
+<ul>
+<h2>
+<a NAME="Introduction"></a>Introduction</h2>
+Solace has a window where emulated features of the Sol computer plus some
+emulation options can be inspected and changed.&nbsp; This window can be
+opened via the "Options" main menu item, or by clicking on the "PROP" button
+on the toolbar.&nbsp; The options window is closed by either selecting
+the "X" in the upper right corner of the options window, or by clicking
+on the "PROP" button on the toolbar.
+<p>Most of the options that are controllable via the options window, plus
+a few other items, can be saved in the file "solace.ini," which is maintained
+in the directory where Solace is launched from.&nbsp; To save the current
+options, select "Options/Save Options" from the main menu.&nbsp; When Solace
+first starts up, it will look for a file "solace.ini" in the starting directory
+and if it is found, will use the contents of the file to initialize the
+configurable options.</ul>
+
+<ul>
+<hr WIDTH="90%">
+<h2>
+<a NAME="DIP1"></a>DIP Switch 1 Options</h2>
+This panel controls the settings for DIP switch 1, which is a switch on
+an actual Sol.&nbsp; The dipswitch controls some of the video generation
+options of the Sol.
+<br>&nbsp;
+<ul>
+<li>
+toggle 1 of the switch is a system reset.&nbsp; as long as the control
+is set, the entire Sol will be in the reset state and no video will be
+produced.</li>
+
+<li>
+toggle 2 doesn't do anything.</li>
+
+<li>
+toggle 3, when set, causes any characters that are less than ASCII 32 to
+appear as blanks on the display.&nbsp; if this bit isn't set, characters
+less than 32 will be displayed as a symbol; what the symbol is depends
+on which character generator is configured.</li>
+
+<li>
+toggle 4 selects between white-on-black and black-on-white display</li>
+
+<li>
+toggle 5 and toggle 6 choose how characters above ASCII 127 (i.e., the
+MS bit of the byte is set) will appear.&nbsp; If neither is selected, such
+characters appear as if the MS bit wasn't set.&nbsp; If toggle 5 is selected,
+the character will switch between normal and inverse video at a couple
+Hz rate.&nbsp; If toggle 6 is selected, such characters appear in opposite
+polarity.&nbsp; Selecting both is not allowed.</li>
+</ul>
+
+<center>
+<p><br><img SRC="options_dip1.gif" height=236 width=374></center>
+
+<hr WIDTH="90%">
+<h2>
+<a NAME="DIP2"></a>DIP Switch 2 Options</h2>
+This panel controls the settings for DIP switch 2, which is a switch on
+an actual Sol.&nbsp; The value of this dipswitch can be read from software
+by performing an "IN 0FFh" instruction.&nbsp; Very little native Sol software
+used this feature as the dipswitch is difficult to access.
+<center>
+<p><img SRC="options_dip2.gif" height=236 width=374></center>
+
+<hr WIDTH="90%">
+<h2>
+<a NAME="DIP3"></a>DIP Switch 3 Options</h2>
+This panel controls the settings for DIP switch 3, which is a switch on
+an actual Sol.&nbsp; The dipswitch controls The baud rate of the serial
+port.&nbsp; Although a hardware mod to the motherboard allowed toggle 8
+to correspond to 4800 baud, Solace doesn't support it.
+<p>Note that only one dipswitch can be selected at a time; this is because
+the baud rate generator was just a binary counter and the various pins
+of the divider chip were multiplexed via the dipswitch directly.&nbsp;
+Enabling two toggles at the same time resulted in two of the outputs of
+the chip being shorted together.
+<center>
+<p><img SRC="options_dip3.gif" height=236 width=374></center>
+
+<hr WIDTH="90%">
+<h2>
+<a NAME="DIP4"></a>DIP Switch 4 Options</h2>
+This panel controls the settings for DIP switch 4, which is a switch on
+an actual Sol.&nbsp; The dipswitch controls some of the serial port configuration
+options of the Sol.
+<p>The various toggles are pretty self-explanatory:
+<ul>
+<li>
+toggle 1 chooses whether each transmitted and received byte should have
+even or odd parity.&nbsp; this option is ignored if toggle 5 isn't set.</li>
+
+<li>
+toggles 2 and 3 select how many bits per "byte" should be sent and received.</li>
+
+<li>
+toggle 4 selects between one and two stop bits per byte.</li>
+
+<li>
+toggle 5 enables or disables parity generation/checking per byte.</li>
+
+<li>
+toggle 6 selects between full duplex and half duplex operation.</li>
+</ul>
+
+<center>
+<p><br><img SRC="options_dip4.gif" height=236 width=374></center>
+
+<hr WIDTH="90%">
+<h2>
+<a NAME="CPU"></a>8080 Speed Options</h2>
+This panel controls what speed the emulated 8080 CPU runs at.&nbsp; Most
+(all?) Sol computers shipped running at 2.04 MHz.&nbsp; Via a motherboard
+jumper change, the CPU frequency could be changed to 2.38 MHz or 2.86 Mhz;
+doing so required installing an 8080 CPU with faster ratings.&nbsp; The
+final speed option is for Solace to ignore any target frequency and just
+run as fast as it can.
+<p>Independently of what speed is selected, the "Show actual CPU speed
+on status bar" checkbox, when selected, causes Solace to display what speed
+the emulated 8080 is running at and what percentage of the x86 CPU is used
+to achieve that speed.&nbsp; This second figure isn't what you will see
+if you use an external CPU meter program.&nbsp; To such programs, Solace
+will appear to be using 100% of the CPU cycles.&nbsp; This is because during
+idle times where Solace is killing time, it will repeatedly call Windows
+and relinquish control, only to have it returned immediately.&nbsp; Solace
+never "sleep()s".
+<p>Solace regulates speed in the following manner.&nbsp; Solace performs
+its emulation in "time slices."&nbsp; At the beginning of a slice, the
+real time is noted.&nbsp; A fixed number of 8080 cycles are emulated as
+fast as possible.&nbsp; When all these cycles are done, Solace waits until
+the real elapsed time has matched how long an 8080 running at the selected
+frequency should have taken.&nbsp; This jerky procession of emulation and
+waiting happens rapidly enough that the user isn't aware of it.
+<p>Solace will attempt to maintain the selected speed, but certain things
+can interfere with that process.&nbsp; All 8080 instructions can be emulated
+far faster than a real 8080 CPU can perform them.&nbsp; However, certain
+memory addresses have side effects that can take a long time to process.&nbsp;
+For instance, when a program does an "OUT" instruction to the scrollbase
+register, the video display generator will instantly start producing video
+with the new relative scroll offset.&nbsp; To the real 8080 CPU in a Sol,
+this happens at the full speed.&nbsp; When Solace emulates such an operation,
+it requires the emulator to perform millions of instructions to regenerate
+all the pixels on the display before the next instruction can be emulated.&nbsp;
+The occasional scrollbase register change can be absorbed, but if this
+register gets twiddled frequently, Solace won't be able to keep up.
+<p>Also, if the user performs some GUI interaction, such as selecting a
+menu item from the main menu, the emulation stops; this is an artifact
+of the Windows event loop and the fact that Solace isn't a threaded program.&nbsp;
+Once the GUI interaction stops, emulation will pick up again.
+<p>Finally, different x86 family members can support different features.&nbsp;
+Solace relies on a high precision real-time counter (~1 us granularity)
+for regulating speed.&nbsp; When Solace starts, if this CPU doesn't support
+this feature, Solace attempts to use a different API that has a ~1 ms granularity.&nbsp;
+If this isn't available, Solace drops into unregulated speed mode.&nbsp;
+The latter two modes aren't very well tested.
+<br>&nbsp;
+<br>&nbsp;
+<br>
+<br>
+<center>
+<p><img SRC="options_cpu.gif" height=236 width=374></center>
+
+<hr WIDTH="90%">
+<h2>
+<a NAME="Display"></a>Display Options</h2>
+This panel controls how the emulated monitor that the emulated Sol is connected
+to should appear.
+<p>The Sol produced only B&amp;W text; the color that it appeared on the
+screen depended on the phosphors used in the monitor.&nbsp; The only three
+choices are white, green, or amber.
+<p>The second option, "Hide Mouse," selects whether nor not the Windows
+mouse arrow should automatically disappear any time it is in the Solace
+window.&nbsp; It prevents the arrow from obscuring the display. Many people
+find selecting this option unsettling.&nbsp; You decide.
+<center>
+<p><img SRC="options_display.gif" height=236 width=374></center>
+
+<hr WIDTH="90%">
+<h2>
+<a NAME="Tape"></a>Tape Player Options</h2>
+This panel controls how the emulated tape players and their interface should
+be handled.
+<p>The "Tape speed" option selects between real-time and fast.&nbsp; "Real-time"
+means that while scanning a tape, rewinding, reading or writing files,
+the emulator takes just as much time as a real Sol would.&nbsp; It can
+be quite tedious.&nbsp; "Fast" means that Sol proceeds as fast as it can.&nbsp;
+There are certain cases where the Fast mode is automatically suspended
+temporarily.&nbsp; When SOLOS first starts up the tape drive mechanism,
+SOLOS blindly lets the tape advance for a second or so before it even attempts
+to read or write.&nbsp; In this case, Solace makes the tape advance in
+real time otherwise miles of tape would fly past before SOLOS started accessing
+data.
+<p>The Sol supported two recording rates: 300 baud, and 1200 baud.&nbsp;
+Solace emulates both modes.&nbsp; Selecting "Ignore baud rate" will result
+in Solace obeying the baud rate on writes, but ignoring it on reads.
+<p>"Allow forcing motor enable" is explained more fully in the help page
+on <a href="solace_tape.html">virtual tape operation</a>.
+<center>
+<p><img SRC="options_tape.gif" height=236 width=374></center>
+
+<hr WIDTH="90%">
+<h2>
+<a NAME="NSDisk"></a>N* Disk Ctlr Options</h2>
+Solace has an interface to a set of property pages to control various options
+of the Solace emulation.&nbsp; It is accessible via the Solace main menu
+"Options" menu item, or by clicking on the options button on the toolbar.&nbsp;
+In this section we are concerned only with the page describing options
+for Northstar (N*) disk emulation.&nbsp; No matter which Category is selected
+in the Options control panel, move the choice to "N* Disk Ctlr" and the
+following dialog will appear:
+<center>
+<p><img SRC="options_vdiskns.gif" height=236 width=374></center>
+
+<p>If the "Northstar Disk Controller Present" isn't selected, all the other
+items on the dialog will be grayed out, and the toolbar on the main Solace
+window will not show any disk drive icons.&nbsp; By selecting this item,
+it installs a virtual disk controller into the Solace computer.
+<p>The address where the Northstar disk controller resides is chosen by
+the "Base Address" combo box.&nbsp; The standard location is 0xE800 and
+it is also the default location.&nbsp; Unless you really know what you
+are doing, it is advised that this value not be changed.&nbsp; The virtual
+disk images that are created by the Disk Factory and that are available
+from the Sol Archives web site all have boot tracks that have code that
+assumes that the disk controller exists at 0xE800.
+<p>There are four radio buttons groups under the heading "Number of disk
+drives."&nbsp; This selects how many disk drives are hanging off the disk
+controller.&nbsp; By choosing a different number, more or fewer disk drive
+icons will appear on the main Solace window's toolbar.&nbsp; A word of
+caution, though: if the number of disks is revised downward and one of
+the disks drives that is going away contains a virtual disk, that disk
+will be ejected; make sure you don't do this at a critical time where data
+that needs to be written to the disk hasn't been written yet.
+<p>The final item on this control panel is the "Enable Driver Checking"
+checkbox.&nbsp; By default it isn't selected.&nbsp; If you want to write
+or debug a disk driver, select this checkbox.&nbsp; If it is checked, it
+will cause Solace to check for various violations of the disk controller's
+software interface.&nbsp; For example, if the disk head is stepped too
+quickly, or the head is stepped out too far, or if the disk step direction
+and the step pulse are given at the same time.&nbsp; In any of these, and
+other, cases, if the "Enable Driver Checking" is selected, a warning box
+appears like the one below:
+<center>
+<p><img SRC="vdisk_debug.gif" height=179 width=285></center>
+
+<p>The exact text that is displayed depends on what error was detected.&nbsp;
+The user then has three choices:
+<ul>
+<li>
+"Ignore now" -- this choice simply causes the emulation to go on its merry
+way and if the error happens again, the message box will pop up again</li>
+
+<li>
+"Ignore always" -- if this is chosen, this exact error won't be mentioned
+again even if it happens again.&nbsp; However this is relative only to
+this run of Solace -- it isn't preserved across more than one run.</li>
+
+<li>
+"Debug it" -- this selection causes the debugger interface to be activated
+at the current 8080 PC, which is typically the instruction after the violating
+instruction.</li>
+</ul>
+</ul>
+</blockquote>
+
+<hr SIZE=3 WIDTH="80%">
+<blockquote>
+<blockquote>
+<h2>
+<a NAME="Chargen"></a>Character Set Options</h2>
+The stock Sol could be stuffed with one of two character generators: the
+6574, or the 6575.&nbsp; These two generators were identical for codes
+32-127 (decimal).&nbsp; For codes 0-31, the 6574 displayed funny little
+symbols, while the 6575 displayed miniature two-letter text describing
+the character (eg, "LF" for line-feed).
+<p>One Sol/Solace enthusiast modified his Sol with a custom-made character
+generator to allow editing text in the local dialects in Nepal.&nbsp; An
+"OUT 0FFh" instruction toggled between the normal character generator and
+the custom one.&nbsp; I don't foresee widespread use of this feature.
+<center>
+<p><img SRC="options_charset.gif" height=236 width=374>
+<p>
+<hr SIZE=3 WIDTH="80%"></center>
+
+<h2>
+<a NAME="Audio"></a>Audio Options</h2>
+This control panel is used to control both the emulation of the Processor
+Tech. Music System audio card as well as sound effects.
+<p>The check box in the upper left is the master audio enable/disable control.&nbsp;
+If you have no need for audio, just disable this and it will slightly lower
+the host CPU burden caused by Solace.
+<p>Just below the "Enable audio" checkbox are a couple of static (i.e.,
+can't be edited) boxes showing what the audio sample rate and depth that
+Solace chose to use.&nbsp; Solace will attempt to use 44.1KHz sampling
+if possible, and if not, then 22050 Hz, otherwise it won't generate audio.&nbsp;
+Solace also prefers to use 16b samples, but if the audio system doesn't
+support it, it will settle for 8b samples.
+<p>Clicking the upper right button labelled "Capture..." will bring up
+a file dialog box. Audio samples will be saved to a WAV file; in the mean
+time, the button label is changed to "Stop" to let you know you are capturing
+audio.
+<p>The box labelled "EI/DI audio" controls emulation of the P.T. Music
+System interrupt enable-based audio generation.&nbsp; If you aren't running
+the Music System software (or something comparable), turn the volume down
+on this otherwise any program that might perform EI or DI instructions
+may result in spurious clicking sounds.
+<p>The next two boxes, "Fan noise" and "Disk noise" control sound effects.&nbsp;
+The associated slider bars allow setting volume for each category.&nbsp;
+The "Disk noise" is formed from a few different noise sources, including
+the sound of opening and closing a drive door, the motor noise and disk
+friction, and the sound of the head stepping.
+<center>
+<p><img SRC="options_audio.gif" height=244 width=374></center>
+</blockquote>
+</blockquote>
+
+<hr WIDTH="90%">
+<p>Back to <a href="solace.html">Solace</a> main page.
+<p>Last update: May 1, 2002
+<br>&nbsp;
+</body>
+</html>

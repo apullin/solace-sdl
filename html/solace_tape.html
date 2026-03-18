@@ -1,0 +1,297 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="Author" content="Jim Battle">
+   <meta name="GENERATOR" content="Mozilla/4.73 [en] (Win95; U) [Netscape]">
+   <title>Solace -- Sol Anachronistic Computer Emulation</title>
+</head>
+<body text="#000000" bgcolor="#F1F1F1" link="#0000FF" vlink="#FF0000" alink="#000088">
+
+<center>
+<hr WIDTH="90%"><font size=+3>Solace Virtual Tape Drive</font>
+<br>
+<hr WIDTH="90%"></center>
+
+<blockquote>
+<blockquote>
+<li>
+<a href="#Introduction">Introduction</a></li>
+
+<li>
+<a href="#Position">Tape Position</a></li>
+
+<li>
+<a href="#Labels">Label</a></li>
+
+<li>
+<a href="#Options">SVT Options</a></li>
+
+<li>
+<a href="#Format">SVT File Format</a></li>
+
+<li>
+<a href="#Limitations">Limitations</a></li>
+</blockquote>
+</blockquote>
+
+<center>
+<hr WIDTH="90%"></center>
+
+<blockquote>
+<ul>
+<h2>
+<a NAME="Introduction"></a>Introduction</h2>
+Like most 8-bit micros of that era, the Sol used a cheap audio cassette
+interface as a mass storage medium.&nbsp; The Sol was a bit unusual in
+that it supported up to two tape drives, numbered unit 1 and unit 2; unit
+1 was the primary drive.&nbsp; Even if you didn't have the pleasure of
+experiencing such a clunky I/O device back in 1978, you can now relive
+some of the past glories, thanks to the invention of the Sol Virtual Tape
+interface.
+<center>
+<p><img SRC="tapectl.gif" NOSAVE height=140 width=320></center>
+
+<p>By choosing "File/Tape 1" or "File/Tape 2" from the main menu of Solace,
+a modeless dialog box pops up presenting the user interface for the Sol
+Virtual Tape.&nbsp; This dialog has its own menu bar, as seen above.&nbsp;
+The buttons are largely self-explanatory, but for a few notes here.&nbsp;
+Pressing REC causes both REC and PLAY to appear depressed.&nbsp; To help
+prevent accidentally recording on a virtual tape, the recorder must be
+in a STOP state before pressing REC.
+<p>The buttons can either be pressed, or the same function can be selected
+through the File menu.</ul>
+
+<blockquote>The File menu is also used to create a new, blank virtual tape,
+to load an existing virtual tape, or to save a virtual tape to disk.&nbsp;
+By convention, Solace uses the file extension .SVT (Sol Virtual Tape),
+although virtual tapes can have any extension at all.
+<p>
+<hr WIDTH="90%">
+<h2>
+<a NAME="Position"></a>Tape Position</h2>
+To the right of the buttons is a four digit tape position indicator.&nbsp;
+The indicator is calibrated in seconds of tape.&nbsp; Normally this indicator
+passively indicates how many seconds of tape have been played out.&nbsp;
+Either selecting the "File/Time..." menu item or clicking on the counter
+on the dialog box will bring up a dialog allowing you to directly set the
+position on the tape:
+<center>
+<p><img SRC="tapetime.gif" height=179 width=284></center>
+
+<p>Time is entered as a decimal number.&nbsp; The time resolution is 1/10th
+of a second.
+<p>
+<hr WIDTH="90%">
+<h2>
+<a NAME="Labels"></a>Label</h2>
+The second SVT menu item is the <i>Label...</i> item.&nbsp; Selecting it
+will bring up the following dialog:
+<center>
+<p><img SRC="tapelabel.gif" height=262 width=372></center>
+
+<p>Each virtual tape can have up to about 2 KB of&nbsp; text associated
+with the tape, as if the label was written on the cassette face.&nbsp;
+To prevent accidental modification, by default the label can't be edited.&nbsp;
+To edit the label, check the <i>Label Editing enabled</i> box.
+<p>Real cassette tapes have a write protect tab on the top of the case.&nbsp;
+Solace preserves this feature.&nbsp; Somewhat non-intuitively, access to
+this virtual write protect tab comes via the same <i>Label...</i> dialog.&nbsp;
+Checking or unchecking <i>Tape write protect</i> does the trick.
+<p>
+<hr WIDTH="90%">
+<h2>
+<a NAME="Options"></a>SVT Options</h2>
+Real home tape players play the tape past the read/write head at 1 7/8
+ips (inches per second).&nbsp; Due to limitations of bandwidth and design
+compromises to keep the tape interface simple, this limits the Sol to transferred
+data at no more than 1200 bits per second.&nbsp; The Sol also allowed reading
+and writing at a (presumably) more reliable 300 bits per second.
+<p>By default Solace behaves like a real Sol.&nbsp; If Solace is reading
+a file recorded at a different speed than its current setting, the file
+will be unreadable.&nbsp; This can be especially confusing when a tape
+has files recorded in different speeds as you must know ahead of time what
+speed each file is recorded in before you can even see the file on a CATalog
+of the tape.
+<p>Selecting the Options.../Tape menu from the main Solace menu will provide
+the following dialog:
+<center>
+<p><img SRC="tapeoptions.gif" height=305 width=344></center>
+
+<p>By selecting the "Ignore baud rate" checkbox, Solace will record files
+at whatever speed is chosen by the program that is running, but will ignore
+that detail when reading files.
+<p>Choosing <i>Real-time</i> will cause Solace to scan the tape at normal
+speeds (1200 bps or 300 bps).&nbsp; By choosing the <i>Fast</i> button,
+Solace will advance the tape as fast as the program can handle it.&nbsp;
+This robs the user of the faithful emulation of the unpleasantness of dealing
+with a cassette tape storage device.&nbsp; Some people...
+<p>The "Allow forcing motor enable" checkbox requires some explanation.&nbsp;
+Normally, there are two cables running between the Sol and a cassette player.&nbsp;
+One carries the audio signals to and from the cassette player to read and
+write data from the tape.&nbsp; The other cable is a motor enable wire.&nbsp;
+When this cable is plugged into the tape player's "remote" jack, it gives
+the Sol the abilitity to start and stop the tape mechanism.&nbsp; More
+precisely, the settings of the buttons must be such that the motor wants
+to move AND the Sol has allowed it to happen or not via the remote jack.&nbsp;
+It sounds good, but in practice there are often times when a user just
+wants to advance or rewind a tape, but unless the Sol happens to have energized
+its tape control relay, nothing is going to happen.
+<p>To get around this, users have to resort to stopping their program,
+going into SOLOS, typing "CAT", doing their tape business, then resuming
+their program.&nbsp; That is tedious and not always possible.&nbsp; Another
+option is to remove the cable from the remote jack, advance the tape, then
+remember to plug it back in again.&nbsp; A final option is to install a
+switch across the wire pair that is in the remote jack; shorting the two
+wires together has the same effect as when the Sol energizes is tape motor
+relay.
+<p>Solace supports this last hack when the "Allow forcing motor enable"
+is set in the Options menu.&nbsp; As can be seen in the two diagrams below,
+the first is the appearance when the "Allow forcing motor enable" control
+isn't checked, and the second is when it is checked.&nbsp; When this control
+is visible, clicking on the check box allows the tape position to be manipulated
+even when the Sol isn't trying to drive the motor.
+<p>Phew.
+<center>
+<p><img SRC="tapectl.gif" NOSAVE height=140 width=320>
+<p><img SRC="tapectl2.gif" NOSAVE height=140 width=320></center>
+
+<p>
+<hr WIDTH="90%">
+<h2>
+<a NAME="Format"></a>.SVT File Format</h2>
+The virtual tapes are stored on disk in a human-readable ASCII format.&nbsp;
+The file representing the tape consists of a sequence of lines, each terminated
+by a carriage return.&nbsp; Solace reads and writes files in this format,
+and typically a user doesn't need to know any of this.&nbsp; However, if
+you want to construct a tape by hand, repair a file, or manually change
+around the order of files on the tape, you need to understand the format.
+<p>Unfortunately, because the file format isn't random access (that is,
+the location on the actual disk file of a byte at a given logical offset
+isn't directly computable knowing only the logical offset), the virtual
+tape image isn't updated in real time.&nbsp; Instead, Solace keeps the
+random access version in memory, where reads and writes are easily done.&nbsp;
+The file isn't written back to disk unless the user requests it via the
+File/Save or File/Save As... dialog.&nbsp; However, Solace will remind
+the user that a tape is in a modified state should the user perform some
+action that would lose changes.
+<p>The first line is special and has the following format:
+<blockquote><b><tt>SVT1: Solace Virtual Tape Format 1</tt></b></blockquote>
+This line is used to confirm the proper file is being loaded and to allow
+future format variations.
+<p>The format of each line subsequent to the first line is one of the following:
+<blockquote><b><tt>READONLY</tt></b>
+<blockquote>If this line appears anywhere in the file, the tape we be treated
+as if the write protect tab was set.&nbsp; It is most useful if it appears
+near the head of the file.</blockquote>
+<b><tt>; comment</tt></b>
+<blockquote>any text after the ; is a comment.</blockquote>
+<b><tt>L &lt;ASCII string></tt></b>
+<blockquote>This specifies one line that appears on the label of the cassette
+tape.&nbsp; Although the lines may be scattered through the file, by convention
+they appear immediately after the special first line.&nbsp; The total length
+of all label lines must be less than 1024.&nbsp; Extra labels will be ignored.</blockquote>
+<b><tt>B 300</tt></b>
+<br><b><tt>B 1200</tt></b>
+<blockquote>Sets the baud rate.&nbsp; Must be one or the other.&nbsp; It
+can even change in the middle of a tape.&nbsp; The specified baud rate
+applies to all subsequent C, D and H, and F commands until another B command
+changes it.</blockquote>
+<b><tt>S dddd</tt></b>
+<blockquote><tt>dddd</tt> (decimal) tenth's of a second of silence.&nbsp;
+Leading zeros not required.</blockquote>
+<b><tt>C dddd</tt></b>
+<blockquote><tt>dddd</tt> (decimal) tenth's of a second of carrier.&nbsp;
+Leading zeros not required.</blockquote>
+<b><tt>D aabbccddeeff ...</tt></b>
+<blockquote>Specifies a sequence of data bytes, as hex digits.&nbsp; Spaces
+are ignored.&nbsp; There can be up to 32 bytes on one line.&nbsp; Before
+each pair of digits, zero to two error indication flags may appear in order
+to represent a bad tape:
+<blockquote><tt>#</tt><b> </b>= framing error
+<br><tt>+</tt> = overrun error</blockquote>
+The flags apply to the byte immediately following the error flags.&nbsp;
+The error flags don't persist beyond the next byte.&nbsp; For instance:
+<blockquote><tt>D 125B+239A#15+#CD002A9F</tt>
+<br><tt>D 12 5B +23 9A #15 +#CD 00 2A 9F</tt></blockquote>
+These two lines are equivalent, as spaces are ignored.&nbsp; Both mean
+good bytes <tt>12</tt>, <tt>5B</tt>, then an overrun with byte <tt>23</tt>,&nbsp;
+then good byte <tt>9A</tt>, then framing error with data byte <tt>15</tt>,
+then an overrun and a framing error with byte <tt>CD</tt>, then good bytes
+<tt>00</tt>,
+<tt>2A</tt>,
+<tt>9F</tt>.</blockquote>
+
+<blockquote>Although it might seem strange to allow representing errors
+in a virtual tape that should be perfect, there are two good reasons why
+it can be useful.&nbsp; The first reason is that when developing a utility
+for interacting with tapes for eventual use on a real Sol, it is nice to
+be able to test error handling.
+<p>The second reason is that I intend to write a utility to dump anything
+found on a tape to virtual tape, for archival purposes.&nbsp; Even if the
+whole program can't be read it, it is better than giving up after the first
+error, like SOLOS does.&nbsp; After the fact it may be possible to use
+a little brain power to patch up the bad bytes manually and restore the
+whole program.
+<p>Finally, there is the "magic hex" values <tt>MM</tt>, which represents
+one character time of carrier.&nbsp; This is used to model fine-scale timing;
+the <tt>C</tt> command models time on the scale of tenths of seconds.&nbsp;
+The <tt>MM</tt> value may not be preceded by the error flags.</blockquote>
+<b><tt>H AAAAA TT LLLL SSSS XXXX</tt></b>
+<blockquote>Create a standard SOLOS/CUTER tape header block, using the
+supplied parameters.&nbsp; It is also possible to create header blocks
+using the <tt>D</tt> command, this is just a convenient shorthand for creating
+and identifying program boundaries.
+<p>It is especially useful for building virtual tapes in conjunction with
+the <tt>F</tt> command.
+<p><tt>AAAAA</tt> is the ascii name that would appear in the tape header
+for the file.&nbsp; It is up to five characters long.&nbsp; If it is less
+than five characters, it is padded with 00 bytes.&nbsp; If you need to
+pad with spaces, use \20 (type these three characters literally).
+<p><tt>TT</tt> is the type byte, in hex, that would appear in the tape
+header for the file.&nbsp; Typical values are:
+<blockquote><tt>20 (space)</tt>
+<br><tt>42 (B -- BASIC)</tt>
+<br><tt>43 (C -- BASIC)</tt>
+<br><tt>47 (G -- game)</tt>
+<br><tt>4D (M -- music)</tt>
+<br><tt>50 (P -- program)</tt></blockquote>
+<tt>LLLL</tt> is the hex length of the file that would appear in the tape
+header for the file.
+<p><tt>SSSS</tt> is the hex starting address that would appear in the tape
+header for the file.
+<p><tt>XXXX</tt> is the execution address that would appear in the tape
+header for the file.&nbsp; Typically it would be the same as <tt>SSSS</tt>.</blockquote>
+<b><tt>F &lt;real_filename></tt></b>
+<blockquote>Data is specified indirectly, using an <tt>.ENT</tt> or a <tt>.HEX</tt>
+file.
+<p>Note <tt>.ENT</tt> and <tt>.HEX</tt> files have no way of representing
+error conditions.&nbsp; Also, both types of files can have overlapping
+data ranges and holes, but this can't be represented via the cassette interface,
+so the file must have monotonically increasing addresses; holes will be
+filled with dummy 00 bytes, and non-monotonic addresses will cause an error.
+<p><tt>&lt;real_filename></tt> is the name of the <tt>.ENT</tt> or <tt>.HEX</tt>
+file on the local file system.</blockquote>
+</blockquote>
+
+<hr WIDTH="90%">
+<h2>
+<a NAME="Limitations"></a>.SVT Limitations</h2>
+Unlike real tapes, virtual tapes are held in the emulator's memory and
+changes to the tape aren't committed to the version on disk unless explicitly
+directed to do so.&nbsp; Although directly accessing the disk as bytes
+are transferred between Solace and the virtual tape has some merit, it
+seemed too prone to accidental erasures and other goof ups.&nbsp; Perhaps
+even more importantly, it was in conflict with the format chosen to represent
+virtual tapes on disk.
+<p>Don't forget, virtual tapes have a maximum 30 minute capacity, so don't
+attempt to store the contents of a CD-ROM on one.
+<br>&nbsp;</blockquote>
+</blockquote>
+
+<hr SIZE=3 WIDTH="80%">
+<p>Back to <a href="solace.html">Solace</a> main page.
+<p>Last update: September 25, 2001
+<br>&nbsp;
+</body>
+</html>
