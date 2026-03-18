@@ -20,6 +20,10 @@ static FileBrowser s_fileBrowser;
 static FileBrowserType s_activeBrowser = FB_NONE;
 static int s_snapshotCounter = 0;
 
+// Help dialog state
+static bool s_showAbout = false;
+static bool s_showKeyMapping = false;
+
 // Find the default start directory for a given file type.
 // Looks for known subdirectories relative to the executable, falls back to cwd.
 static const char* GetDefaultDir(const char* subdir) {
@@ -251,20 +255,157 @@ void Toolbar_Render() {
                 ImGui::EndMenu();
             }
 
+            ImGui::Separator();
+            if (ImGui::MenuItem("Save Options")) {
+                Settings_Save();
+            }
+
             ImGui::EndMenu();
         }
 
         if (ImGui::BeginMenu("Help")) {
-            if (ImGui::MenuItem("Key Mapping")) {
-                // TODO: show key mapping help
+            if (ImGui::MenuItem("Key Mapping...")) {
+                s_showKeyMapping = true;
             }
-            if (ImGui::MenuItem("About")) {
-                // TODO: about dialog
+            ImGui::Separator();
+            if (ImGui::MenuItem("Options...")) {
+                snprintf(g_platform.statusMsg, sizeof(g_platform.statusMsg),
+                         "See html/solace_options.html for options documentation.");
+                g_platform.statusTimer = 120;
+            }
+            if (ImGui::MenuItem("Debugger...")) {
+                snprintf(g_platform.statusMsg, sizeof(g_platform.statusMsg),
+                         "See html/solace_dbg.html for debugger documentation.");
+                g_platform.statusTimer = 120;
+            }
+            if (ImGui::MenuItem("Virtual Tapes...")) {
+                snprintf(g_platform.statusMsg, sizeof(g_platform.statusMsg),
+                         "See html/solace_tape.html for virtual tape documentation.");
+                g_platform.statusTimer = 120;
+            }
+            if (ImGui::MenuItem("N* Disk System...")) {
+                snprintf(g_platform.statusMsg, sizeof(g_platform.statusMsg),
+                         "See html/solace_vdiskns.html for Northstar disk documentation.");
+                g_platform.statusTimer = 120;
+            }
+            if (ImGui::MenuItem("CP/M...")) {
+                snprintf(g_platform.statusMsg, sizeof(g_platform.statusMsg),
+                         "See html/solace_cpm.html for CP/M documentation.");
+                g_platform.statusTimer = 120;
+            }
+            ImGui::Separator();
+            if (ImGui::MenuItem("About...")) {
+                s_showAbout = true;
             }
             ImGui::EndMenu();
         }
 
         ImGui::EndMainMenuBar();
+    }
+
+    // --- About dialog ---
+    if (s_showAbout) {
+        ImGui::OpenPopup("About Solace");
+        s_showAbout = false;
+    }
+    if (ImGui::BeginPopupModal("About Solace", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        ImGui::Text("Solace 3.2 -- SOL-20 Emulator");
+        ImGui::Spacing();
+        ImGui::Separator();
+        ImGui::Spacing();
+        ImGui::Text("Sol Anachronistic Computer Emulation");
+        ImGui::Spacing();
+        ImGui::Text("Original by Jim Battle, 2000-2005");
+        ImGui::Text("Slash & Burn Software");
+        ImGui::Spacing();
+        ImGui::Text("SDL2/ImGui port, 2026");
+        ImGui::Spacing();
+        ImGui::Text("Z80 emulation code (c) Marat Fayzullin");
+        ImGui::Text("1994-1997");
+        ImGui::Spacing();
+        ImGui::Separator();
+        ImGui::Spacing();
+        ImGui::Text("Freeware -- attribution requested");
+        ImGui::Spacing();
+        float buttonWidth = 120.0f;
+        float windowWidth = ImGui::GetWindowSize().x;
+        ImGui::SetCursorPosX((windowWidth - buttonWidth) * 0.5f);
+        if (ImGui::Button("OK", ImVec2(buttonWidth, 0))) {
+            ImGui::CloseCurrentPopup();
+        }
+        ImGui::EndPopup();
+    }
+
+    // --- Key Mapping dialog ---
+    if (s_showKeyMapping) {
+        ImGui::OpenPopup("Key Mapping");
+        s_showKeyMapping = false;
+    }
+    if (ImGui::BeginPopupModal("Key Mapping", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        ImGui::Text("The PC keyboard maps to the Sol keyboard, with");
+        ImGui::Text("a few exceptions. The Sol has some keys that are");
+        ImGui::Text("mapped to PC function keys as follows:");
+        ImGui::Spacing();
+        ImGui::Separator();
+        ImGui::Spacing();
+
+        ImGui::Text("Sol-20 Special Keys:");
+        ImGui::Spacing();
+        if (ImGui::BeginTable("##keymapping", 2, ImGuiTableFlags_None)) {
+            ImGui::TableSetupColumn("PC Key", ImGuiTableColumnFlags_WidthFixed, 120.0f);
+            ImGui::TableSetupColumn("Sol Function", ImGuiTableColumnFlags_WidthFixed, 250.0f);
+
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("F1");
+                ImGui::TableNextColumn(); ImGui::Text("REPEAT (typematic)");
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("F2");
+                ImGui::TableNextColumn(); ImGui::Text("MODE SELECT");
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("F3");
+                ImGui::TableNextColumn(); ImGui::Text("CLEAR SCREEN");
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("F4");
+                ImGui::TableNextColumn(); ImGui::Text("LOAD");
+
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text(" ");
+                ImGui::TableNextColumn(); ImGui::Text(" ");
+
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("F5");
+                ImGui::TableNextColumn(); ImGui::Text("Debugger halt/run toggle");
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("F6");
+                ImGui::TableNextColumn(); ImGui::Text("Debugger step over");
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("F7");
+                ImGui::TableNextColumn(); ImGui::Text("Debugger step into");
+
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text(" ");
+                ImGui::TableNextColumn(); ImGui::Text(" ");
+
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("ESC");
+                ImGui::TableNextColumn(); ImGui::Text("BREAK");
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("HOME");
+                ImGui::TableNextColumn(); ImGui::Text("HOME");
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("Arrow keys");
+                ImGui::TableNextColumn(); ImGui::Text("Cursor movement");
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("DELETE");
+                ImGui::TableNextColumn(); ImGui::Text("DEL (Shift+DEL = underscore)");
+            ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::Text("Ctrl+letter");
+                ImGui::TableNextColumn(); ImGui::Text("Control codes (Ctrl+A = 0x01, etc.)");
+
+            ImGui::EndTable();
+        }
+
+        ImGui::Spacing();
+        ImGui::Separator();
+        ImGui::Spacing();
+        ImGui::TextWrapped("Like the Sol, there is no typematic repeat unless the "
+                           "REPEAT key (F1) is held down.");
+        ImGui::Spacing();
+        ImGui::TextWrapped("CAPS LOCK + F1 resets the machine.");
+        ImGui::Spacing();
+        float buttonWidth = 120.0f;
+        float windowWidth = ImGui::GetWindowSize().x;
+        ImGui::SetCursorPosX((windowWidth - buttonWidth) * 0.5f);
+        if (ImGui::Button("OK", ImVec2(buttonWidth, 0))) {
+            ImGui::CloseCurrentPopup();
+        }
+        ImGui::EndPopup();
     }
 
     // Render the file browser if it is open
