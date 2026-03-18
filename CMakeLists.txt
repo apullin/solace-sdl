@@ -129,6 +129,7 @@ set(SOLACE_PLATFORM_SOURCES
     src/platform/ui_tape.cpp
     src/platform/ui_disk.cpp
     src/platform/ui_toolbar.cpp
+    src/platform/ui_filebrowser.cpp
     src/platform/host_funcs.cpp
 )
 

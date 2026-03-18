@@ -67,3 +67,16 @@ void Options_Render();   // ImGui options window
 void Debugger_Render();  // ImGui debugger window
 void Tape_Render();      // ImGui tape windows
 void Disk_Render();      // ImGui disk window
+
+// File browser (ImGui modal dialog)
+struct FileBrowser {
+    bool isOpen = false;
+    char currentDir[1024] = {};
+    char selectedFile[1024] = {};
+    char filter[256] = {};
+    char title[64] = {};
+    bool fileSelected = false;
+};
+
+void FileBrowser_Open(FileBrowser* fb, const char* title, const char* startDir, const char* filter);
+void FileBrowser_Render(FileBrowser* fb);
