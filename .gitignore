@@ -28,3 +28,5 @@ Makefile
 
 # Original Windows executable (keep tracked but note it)
 # solace.exe
+*.ini
+.claude/

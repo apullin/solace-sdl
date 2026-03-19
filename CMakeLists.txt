@@ -180,7 +180,25 @@ add_custom_command(TARGET solace POST_BUILD
     COMMENT "Copying resource/ and ROMs/ to build output"
 )
 
+# Headless test harness (no GUI dependencies -- no SDL2, no ImGui)
+add_executable(solace_headless src/platform/main_headless.cpp)
+target_include_directories(solace_headless PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/include
+)
+target_link_libraries(solace_headless PRIVATE solace_core)
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    target_compile_options(solace_headless PRIVATE -Wno-format)
+endif()
+
+# Copy resources for headless target too
+add_custom_command(TARGET solace_headless POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_CURRENT_SOURCE_DIR}/ROMs
+        $<TARGET_FILE_DIR:solace_headless>/ROMs
+    COMMENT "Copying ROMs/ to headless build output"
+)
+
 # Install
-install(TARGETS solace RUNTIME DESTINATION bin)
+install(TARGETS solace solace_headless RUNTIME DESTINATION bin)
 install(DIRECTORY resource/ DESTINATION share/solace/resource)
 install(DIRECTORY ROMs/ DESTINATION share/solace/ROMs)
