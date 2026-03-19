@@ -85,6 +85,8 @@ static void CreateSnapshot() {
 static void HandleFileSelection() {
     if (!s_fileBrowser.fileSelected) {
         s_activeBrowser = FB_NONE;
+        // Release ImGui keyboard focus so emulator gets keys again
+        ImGui::SetWindowFocus(nullptr);
         return;
     }
 
@@ -146,6 +148,8 @@ static void HandleFileSelection() {
     }
 
     s_activeBrowser = FB_NONE;
+    // Release ImGui keyboard focus so emulator gets keys again
+    ImGui::SetWindowFocus(nullptr);
 }
 
 void Toolbar_Render() {
@@ -190,9 +194,15 @@ void Toolbar_Render() {
         if (ImGui::BeginMenu("Processor")) {
             if (ImGui::MenuItem("Cold Reset")) {
                 Sys_Reset(0);
+                Sys_LoadDefaultROM();
+                UI_InvalidateScreen();
+                Sys_DbgNotify(FORCERUN_KEY, 0);
             }
             if (ImGui::MenuItem("Warm Reset")) {
                 Sys_Reset(1);
+                Sys_LoadDefaultROM();
+                UI_InvalidateScreen();
+                Sys_DbgNotify(FORCERUN_KEY, 0);
             }
             ImGui::EndMenu();
         }
