@@ -101,6 +101,10 @@ void Settings_Load() {
                     g_platform.screenDirty = true;
                 }
             }
+            else if (strcmp(key, "aspect") == 0) {
+                int v = atoi(val);
+                if (v >= 0 && v <= 1) g_platform.aspectMode = v;
+            }
         }
 
         // ---- [audio] ----
@@ -199,7 +203,8 @@ void Settings_Save() {
     // [display]
     fprintf(fp, "[display]\n");
     fprintf(fp, "color=%d\n", g_platform.displayColor);
-    fprintf(fp, "charset=%d\n\n", g_platform.activeCharset);
+    fprintf(fp, "charset=%d\n", g_platform.activeCharset);
+    fprintf(fp, "aspect=%d\n\n", g_platform.aspectMode);
 
     // [audio]
     int audio_enabled = 0, vol_inten = 0, vol_fan = 0, vol_disk = 0;

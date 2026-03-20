@@ -246,6 +246,14 @@ static void Tab_Display() {
         g_platform.activeCharset = 1;
         g_platform.screenDirty = true;
     }
+
+    SectionHeader("Pixel Aspect Ratio");
+
+    int ar = g_platform.aspectMode;
+    if (ImGui::RadioButton("1:1 (Square Pixels)", ar == 0))
+        g_platform.aspectMode = 0;
+    if (ImGui::RadioButton("4:3 CRT", ar == 1))
+        g_platform.aspectMode = 1;
 }
 
 // ---------------------------------------------------------------------------

@@ -39,6 +39,7 @@ struct PlatformState {
     int scrollShade = 0;
     int activeCharset = 0;   // 0=6574, 1=6575
     int displayColor = 0;    // 0=white, 1=green, 2=amber
+    int aspectMode = 0;      // 0=1:1 (square pixels), 1=4:3 CRT
 
     // Status
     char statusMsg[256] = {};

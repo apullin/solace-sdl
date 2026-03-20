@@ -203,16 +203,34 @@ void Screen_Render() {
     int winW, winH;
     SDL_GetRendererOutputSize(g_platform.renderer, &winW, &winH);
 
-    // Scale display to fit, maintaining aspect ratio
-    float scaleX = (float)winW / (SOL_COLS * CHAR_WIDTH);
-    float scaleY = (float)(winH - 40) / (SOL_ROWS * CHAR_HEIGHT);  // leave room for menu
+    // Source dimensions (texture pixels)
+    float srcW = (float)(SOL_COLS * CHAR_WIDTH);   // 576
+    float srcH = (float)(SOL_ROWS * CHAR_HEIGHT);  // 208
+
+    // Apply pixel aspect ratio (PAR) to get the desired display proportions.
+    // On the real Sol-20, characters were 9 wide x 13 tall but displayed
+    // on a CRT that stretched them horizontally.
+    float par;  // width multiplier
+    switch (g_platform.aspectMode) {
+        default:
+        case 0: par = 1.0f;                    break;  // 1:1 square pixels
+        case 1: par = 4.0f/3.0f * srcH/srcW;  break;  // 4:3 CRT
+    }
+
+    float targetW = srcW * par;  // desired display width at 1x scale
+    float targetH = srcH;        // height unchanged
+
+    // Scale to fit window, maintaining the adjusted aspect ratio
+    float availH = (float)(winH - 40);  // leave room for menu bar
+    float scaleX = (float)winW / targetW;
+    float scaleY = availH / targetH;
     float scale = (scaleX < scaleY) ? scaleX : scaleY;
     if (scale < 1.0f) scale = 1.0f;
 
-    int dispW = (int)(SOL_COLS * CHAR_WIDTH * scale);
-    int dispH = (int)(SOL_ROWS * CHAR_HEIGHT * scale);
+    int dispW = (int)(targetW * scale);
+    int dispH = (int)(targetH * scale);
     int dispX = (winW - dispW) / 2;
-    int dispY = 25 + ((winH - 40) - dispH) / 2;  // offset for menu bar
+    int dispY = 25 + ((int)availH - dispH) / 2;  // offset for menu bar
 
     SDL_Rect dstRect = { dispX, dispY, dispW, dispH };
     SDL_RenderCopy(g_platform.renderer, g_platform.displayTexture, nullptr, &dstRect);

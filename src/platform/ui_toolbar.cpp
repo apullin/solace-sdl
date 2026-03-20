@@ -265,6 +265,14 @@ void Toolbar_Render() {
                 ImGui::EndMenu();
             }
 
+            if (ImGui::BeginMenu("Pixel Aspect")) {
+                if (ImGui::MenuItem("1:1 (Square Pixels)", nullptr, g_platform.aspectMode == 0))
+                    g_platform.aspectMode = 0;
+                if (ImGui::MenuItem("4:3 CRT", nullptr, g_platform.aspectMode == 1))
+                    g_platform.aspectMode = 1;
+                ImGui::EndMenu();
+            }
+
             ImGui::Separator();
             if (ImGui::MenuItem("Save Options")) {
                 Settings_Save();
