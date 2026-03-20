@@ -2009,7 +2009,7 @@ Sys_DoTimeSlicing(void)
 			(sol_ticks_tot * 1E-6) / (real_ms_tot * 1E-3));
 		if (simstate.up_speed != MHZ_unregulated) {
 		    int load = (int)((100.0f*(float)x86_ms_tot) / (float)real_ms_tot);
-		    sprintf(buf+strlen(buf),"      x86 load: %3d%%", load);
+		    sprintf(buf+strlen(buf),"      load: %3d%%", load);
 		}
 		UI_NoteSpeed(buf);
 
