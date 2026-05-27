@@ -1,0 +1,154 @@
+; CPM.MLB
+; ~~~~~~~
+;
+; Contents:
+;	Macro library
+;
+; Purpose:
+;	Defines CP/M equates and bdos calls
+;
+; Usage:
+;	MACLIB CPM.MLB
+;
+; Author(s):
+;	RKG	Roland Gerlach <Roland@rkga.com.au>
+;
+; Amendment history:
+;	14AUG99 RKG Initial release.
+
+;==============================================================================
+; ascii characters
+;==============================================================================
+
+null		equ	00h
+tab		equ	09h
+lf		equ	0Ah
+cr		equ	0Dh
+ctrlz		equ	1Ah
+blank		equ	20h
+
+;==============================================================================
+; system addresses
+;==============================================================================
+
+c$boot		equ	0000h		; warm start (jp xxxxh)
+
+c$iob		equ	0003h		; i/o byte
+
+c$du		equ	0004h		; current disk & user
+
+c$bdos		equ	0005h		; bdos entry (jp xxxxh)
+
+c$fcb1		equ	005Ch		; first file control block
+c$fcb1$drive	equ	c$fcb1		; drive
+c$fcb1$fname	equ	c$fcb1+01h	; filename
+c$fcb1$type	equ	c$fcb1+09h	; filetype
+c$fcb1$ex	equ	c$fcb1+0Ch	; extent
+c$fcb1$s1	equ	c$fcb1+0Dh	; s1
+c$fbc1$s2	equ	c$fcb1+0Eh	; s2
+
+c$fcb2		equ	006Ch		; second file control block
+c$fcb2$drive	equ	c$fcb2		; drive
+c$fcb2$fname	equ	c$fcb2+01h	; filename
+c$fcb2$type	equ	c$fcb2+09h	; filetype
+c$fcb2$ex	equ	c$fcb2+0Ch	; extent
+c$fcb2$s1	equ	c$fcb2+0Dh	; s1
+c$fbc2$s2	equ	c$fcb2+0Eh	; s2
+	; note c$fcb2 is overwritten if c$fcb1 is used
+
+c$iobuf		equ	0080h		; default i/o buffer
+
+c$iobufsize	equ	80h		; i/o buffer size
+
+c$defbuf	equ	0080h		; default buffer
+
+c$cmdlen	equ	0080h		; length of command arguments 
+c$cmdstr	equ	0081h		; start of command arguments
+
+;==============================================================================
+; bdos
+;==============================================================================
+
+				; bdos call macro
+bdos		macro svc,param
+	if not nul param
+		lxi d,param
+	endif
+		mvi c,svc
+		call c$bdos
+		endm
+
+b$term		equ	00h	; terminate program
+
+b$cinb		equ	01h	; console input byte
+;------------------------------------------------------------------------------
+;	exit:	a=character
+;------------------------------------------------------------------------------
+		
+b$coutb		equ	02h	; console output bute
+;------------------------------------------------------------------------------
+;	entry:	e=character
+;------------------------------------------------------------------------------
+
+b$couts		equ	09h	; console output string
+;------------------------------------------------------------------------------
+;	entry:	de->string (terminate with '$')
+;------------------------------------------------------------------------------
+
+b$cins		equ	0Ah	; console input line
+;------------------------------------------------------------------------------
+;	entry:	de->buffer (max, cnt, returned string)
+;	exit:	de->buffer (with cnt and string set)
+;------------------------------------------------------------------------------
+
+b$seld		equ	0Eh	; select drive
+;------------------------------------------------------------------------------
+;	entry:	e=drive (0=A:)
+;------------------------------------------------------------------------------
+
+b$fopen		equ	0Fh	; open existing file
+;------------------------------------------------------------------------------
+;	entry:	de->fcb
+;	exit:	a=status (FFh=>file not found)
+;------------------------------------------------------------------------------
+
+b$fclose	equ	10h	; close output file
+;------------------------------------------------------------------------------
+;	entry:	de->fcb
+;	notes:	no need to close file used only for input
+;------------------------------------------------------------------------------
+
+b$ffirst	equ	11h	; search for first file
+;------------------------------------------------------------------------------
+;	entry:	de->fcb
+;	exit:	a=offset (FFh=>file not found)
+;	notes:	a=0,1,2,3 (offset into current file buffer => 0,32,64,96 bytes)
+;------------------------------------------------------------------------------
+
+b$fnext		equ	12h	; search for next file
+;------------------------------------------------------------------------------
+;	entry:	de->fcb
+;	exit:	a=offset (FFh=>file not found)
+;	notes:	a=0,1,2,3 (offset into current file buffer => 0,32,64,96 bytes)
+;------------------------------------------------------------------------------
+
+b$frseq		equ	14h	; sequential read
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+
+b$fwseq		equ	15h	; sequential write
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+
+b$fnew		equ	16h	; make new file
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------
+
+b$getd		equ	19h	; get default drive
+;------------------------------------------------------------------------------
+;	exit	a=0..15 (0=>A:)
+;------------------------------------------------------------------------------
+
+b$setdma	equ	1Ah	; set buffer addr for read or write
+;------------------------------------------------------------------------------
+;------------------------------------------------------------------------------

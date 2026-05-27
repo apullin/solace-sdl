@@ -1,0 +1,17 @@
+;==============================================================================
+; xtrs emulator stuff
+;==============================================================================
+
+				; traps (byte reversed for defw)
+emt$open	equ	30EDh		; open unix file
+emt$close	equ	31EDh		; close unix file
+emt$read	equ	32EDh		; read unix file
+emt$write	equ	33EDh		; write unix file
+emt$strerror	equ	35EDh		; unix error string
+
+				; open unix file flags
+eo$rdonly	equ	00h
+eo$wronly	equ	01h
+eo$creat	equ	0100q
+eo$trunc	equ	01000q
+
